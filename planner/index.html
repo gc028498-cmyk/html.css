@@ -104,6 +104,26 @@
         <span id="active-filter-badge" class="filter-badge" style="display: none;"></span>
       </div>
 
+      <!-- Barra de Ferramentas: Busca em Tempo Real e Ordenação -->
+      <div class="tasks-toolbar">
+        <div class="tasks-search">
+          <i data-lucide="search" class="tasks-search__icon"></i>
+          <input type="search" id="task-search-input" placeholder="Buscar por título ou descrição..." autocomplete="off">
+        </div>
+        <div class="tasks-controls">
+          <select id="task-sort-select" title="Ordenar tarefas">
+            <option value="date-asc">Data (mais próxima)</option>
+            <option value="date-desc">Data (mais distante)</option>
+            <option value="priority">Prioridade (Alta -> Baixa)</option>
+            <option value="alpha">Alfabética (A-Z)</option>
+          </select>
+          <button type="button" id="export-tasks-btn" class="btn-action btn-sm" title="Baixar backup em JSON" aria-label="Exportar tarefas">
+            <i data-lucide="download" class="btn-icon-inside"></i>
+            <span>Exportar</span>
+          </button>
+        </div>
+      </div>
+
       <form id="task-form" class="task-form">
         <div class="task-form__row">
           <label for="task-title">Título</label>
@@ -151,6 +171,7 @@
         <div class="calendar-panel__title-wrap">
           <i data-lucide="calendar" class="panel__header-icon"></i>
           <h2 id="calendar-label" class="panel__heading">Mês / Ano</h2>
+          <button id="calendar-today-btn" class="btn-action btn-sm" title="Ir para a data de hoje" aria-label="Ir para o mês atual">Hoje</button>
         </div>
         <button id="next-month" class="btn-icon" aria-label="Próximo mês">
           <i data-lucide="chevron-right"></i>
@@ -187,10 +208,13 @@
           </div>
           <div>
             <h3 class="chatbot-title">Assistente Gemma</h3>
-            <span class="chatbot-status"><span class="status-dot"></span> Ollama (gemma4)</span>
+            <span class="chatbot-status"><span class="status-dot"></span> Ollama (<span id="chatbot-model-badge">gemma4</span>)</span>
           </div>
         </div>
         <div class="chatbot-header__actions">
+          <button id="chatbot-settings-btn" class="btn-icon-subtle" title="Configurações do Ollama" aria-label="Configurações">
+            <i data-lucide="settings"></i>
+          </button>
           <button id="chatbot-clear-btn" class="btn-icon-subtle" title="Limpar histórico da conversa" aria-label="Limpar histórico">
             <i data-lucide="trash-2"></i>
           </button>
@@ -200,18 +224,109 @@
         </div>
       </header>
 
+      <!-- Painel retrátil de configurações do Ollama -->
+      <div class="chatbot-settings" id="chatbot-settings" style="display: none;">
+        <div class="chatbot-settings__header">
+          <span class="chatbot-settings__title">Configurações do Ollama</span>
+          <button type="button" id="chatbot-settings-close" class="btn-icon-subtle" title="Fechar configurações">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="chatbot-settings__field">
+          <label for="ollama-url-input">URL da API (Chat)</label>
+          <input type="text" id="ollama-url-input" placeholder="http://10.136.43.122:11434/api/chat">
+        </div>
+        <div class="chatbot-settings__field">
+          <label for="ollama-model-input">Modelo</label>
+          <input type="text" id="ollama-model-input" placeholder="gemma4">
+        </div>
+        <div class="chatbot-settings__actions">
+          <button type="button" id="ollama-settings-save" class="btn-primary btn-sm">Salvar</button>
+          <button type="button" id="ollama-settings-reset" class="btn-action btn-sm" title="Restaurar padrão">Padrão</button>
+        </div>
+      </div>
+
       <div class="chatbot-messages" id="chatbot-messages">
         <!-- Mensagens inseridas via JS -->
       </div>
 
+      <!-- Chips de Ações Rápidas -->
+      <div class="chatbot-quick-chips" id="chatbot-quick-chips">
+        <button type="button" class="quick-chip" data-prompt="Quais tarefas eu tenho para hoje? Resuma meu dia.">📅 Hoje</button>
+        <button type="button" class="quick-chip" data-prompt="Quais são as tarefas pendentes mais urgentes ou de alta prioridade?">⚡ Urgentes</button>
+        <button type="button" class="quick-chip" data-prompt="Analise minhas tarefas pendentes e monte um plano de ação prioritário para hoje.">💡 Organizar</button>
+        <button type="button" class="quick-chip" data-prompt="Crie uma tarefa para ">➕ Nova Tarefa</button>
+      </div>
+
       <form class="chatbot-form" id="chatbot-form">
-        <input type="text" id="chatbot-input" placeholder="Pergunte algo ou peça uma tradução..." autocomplete="off" required>
+        <input type="text" id="chatbot-input" placeholder="Pergunte sobre suas tarefas ou peça para criar uma..." autocomplete="off" required>
         <button type="submit" class="btn-primary chatbot-send-btn" id="chatbot-send-btn" aria-label="Enviar mensagem" title="Enviar">
           <i data-lucide="send"></i>
         </button>
       </form>
     </div>
   </div>
+
+  <!-- Modal de Edição de Tarefa -->
+  <div class="modal-backdrop" id="edit-task-modal" style="display: none;" aria-hidden="true" role="dialog" aria-labelledby="edit-modal-title">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h3 id="edit-modal-title" class="modal-title">Editar Tarefa</h3>
+        <button type="button" id="edit-modal-close" class="btn-icon-subtle" aria-label="Fechar modal">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <form id="edit-task-form" class="task-form">
+        <input type="hidden" id="edit-task-id">
+        <div class="task-form__row">
+          <label for="edit-task-title">Título</label>
+          <input type="text" id="edit-task-title" required>
+        </div>
+        <div class="task-form__row task-form__row--split">
+          <div>
+            <label for="edit-task-date">Data</label>
+            <input type="date" id="edit-task-date" required>
+          </div>
+          <div>
+            <label for="edit-task-priority">Prioridade</label>
+            <select id="edit-task-priority">
+              <option value="baixa">Baixa</option>
+              <option value="media">Média</option>
+              <option value="alta">Alta</option>
+            </select>
+          </div>
+        </div>
+        <div class="task-form__row">
+          <label for="edit-task-desc">Descrição</label>
+          <textarea id="edit-task-desc" rows="3" placeholder="Detalhes (opcional)"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="edit-modal-cancel" class="btn-action">Cancelar</button>
+          <button type="submit" class="btn-primary">Salvar alterações</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal de Confirmação Customizado -->
+  <div class="modal-backdrop" id="confirm-modal" style="display: none;" aria-hidden="true" role="dialog" aria-labelledby="confirm-modal-title">
+    <div class="modal-window modal-window--sm">
+      <div class="modal-header">
+        <h3 id="confirm-modal-title" class="modal-title">Confirmação</h3>
+        <button type="button" id="confirm-modal-close" class="btn-icon-subtle" aria-label="Fechar">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <p id="confirm-modal-msg" class="modal-body-text">Tem certeza que deseja prosseguir?</p>
+      <div class="modal-footer">
+        <button type="button" id="confirm-modal-cancel" class="btn-action">Cancelar</button>
+        <button type="button" id="confirm-modal-ok" class="btn-primary btn-primary--danger">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Container de Toasts / Notificações -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
   <script src="script.js"></script>
 </body>
