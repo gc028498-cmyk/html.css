@@ -1,0 +1,53 @@
+<!-- Declaração do tipo de documento HTML5, garantindo renderização em modo padrão nos navegadores modernos -->
+<!DOCTYPE html>
+<!-- Tag raiz do documento HTML, definindo o idioma principal da página como inglês (ou português) -->
+<html lang="pt-BR">
+<!-- Cabeçalho do documento que contém metadados, links para estilos externos e scripts -->
+<head>
+    <!-- Define a codificação de caracteres como UTF-8 (permite acentuação e caracteres especiais) -->
+    <meta charset="UTF-8">
+    <!-- Configura a viewport para responsividade em dispositivos móveis (largura da tela e escala inicial 1.0) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Título que aparece na aba do navegador -->
+    <title>Gerador de Qr Code</title>
+
+    <!-- Pré-conexão com os servidores de fontes do Google para otimizar o tempo de carregamento -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <!-- Pré-conexão com o CDN de fontes estáticas com suporte a CORS -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Importação da fonte tipográfica Roboto do Google Fonts com diferentes pesos (100 a 900) -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <!-- Link para a folha de estilo externa (CSS) com as regras visuais da aplicação -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Importação do arquivo JavaScript com o atributo defer (executa após a análise completa do HTML) -->
+    <script src="js/scripts.js" defer></script>
+</head>
+<!-- Corpo visível da página que abriga todos os elementos de interface -->
+<body>
+    <!-- Contêiner principal centralizado que envolve todo o conteúdo do gerador -->
+    <div class="container">
+        <!-- Cabeçalho do card com título e instruções para o usuário -->
+        <header id="qr-header">
+            <!-- Título principal da aplicação em nível H1 -->
+            <h1>Gerador de Qr Code</h1>
+            <!-- Parágrafo com instruções amigáveis ao usuário sobre como usar a ferramenta -->
+            <p>Insira uma URL ou texto, para gerar o Qr Code</p>
+        </header>
+
+        <!-- Seção do formulário contendo campo de digitação e botão de ação -->
+        <div id="qr-form">
+            <!-- Campo de entrada de texto onde o usuário digita a URL ou texto desejado -->
+            <input type="text" placeholder="Digite a URL ou texto">
+            <!-- Botão que dispara a ação de requisição e geração do QR Code -->
+            <button>Gerar Qr Code</button>
+        </div>
+
+        <!-- Área onde o QR Code gerado é exibido dinamicamente -->
+        <div id="qr-code">
+            <!-- Imagem que recebe dinamicamente o link da API do QR Code gerado -->
+            <img src="img/qrcode.gif" alt="Qr Code">
+        </div>
+    </div>
+</body>
+</html>

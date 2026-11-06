@@ -1,61 +1,83 @@
+<!-- Declaração do tipo de documento HTML5 -->
 <!DOCTYPE html>
+<!-- Elemento raiz definindo o idioma principal como português do Brasil -->
 <html lang="pt-BR">
 
-
+<!-- Cabeçalho com configurações de codificação, viewport, tipografia e estilos -->
 <head>
+  <!-- Codificação de caracteres UTF-8 para suporte a símbolos e acentos -->
   <meta charset="UTF-8">
+  <!-- Configura viewport para adaptação responsiva em diferentes resoluções -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Título exibido na aba do navegador -->
   <title>CriptoTracker — Cotações ao Vivo</title>
+
+  <!-- Importação das fontes modernas Space Grotesk e Space Mono do Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Importação da folha de estilos personalizada do dashboard de criptomoedas -->
   <link rel="stylesheet" href="cripto.css">
 </head>
+<!-- Corpo da aplicação de monitoramento de cotações de criptoativos -->
 <body>
 
-  <!-- =============================================
-       CABEÇALHO — logo + botão de atualizar
-       ============================================= -->
+  <!-- ==========================================================================
+       Cabeçalho Superior Fixo (Header com Logo, Horário e Botão de Atualização)
+       ========================================================================== -->
   <header>
+    <!-- Logotipo da aplicação com indicador visual de status em tempo real -->
     <div class="logo">
+      <!-- Círculo pulsante animado em verde indicando feed ao vivo -->
       <div class="logo__pulso"></div>
+      <!-- Texto do nome da plataforma -->
       CriptoTracker
     </div>
+    <!-- Painel de status e controles do cabeçalho -->
     <div class="header__info">
+      <!-- Texto indicando o horário da última requisição bem-sucedida -->
       <span id="ultima-atualizacao">Atualizando...</span>
+      <!-- Botão que permite ao usuário forçar uma nova busca na API -->
       <button id="btn-atualizar">
+        <!-- Ícone de seta circular que gira durante a requisição -->
         <span id="icone-refresh">↻</span> Atualizar
       </button>
     </div>
   </header>
 
-  <!-- =============================================
-       BARRA DE BUSCA
-       ============================================= -->
+  <!-- ==========================================================================
+       Barra de Busca e Filtragem Dinâmica
+       ========================================================================== -->
   <div class="busca-container">
+    <!-- Campo de entrada para busca textual por nome (ex: Bitcoin) ou símbolo (ex: BTC) -->
     <input type="text" id="busca" placeholder="🔍  Buscar por nome ou símbolo (ex: Bitcoin, BTC)...">
   </div>
 
-  <!-- =============================================
-       ESTADO — aparece durante loading ou erro
-       ============================================= -->
+  <!-- ==========================================================================
+       Feedback de Estado da Aplicação (Loading ou Erros)
+       ========================================================================== -->
   <div id="estado">
+    <!-- Animação de rotação (spinner) exibida durante a chamada assíncrona -->
     <div class="spinner"></div>
+    <!-- Mensagem explicativa do estado atual de carregamento -->
     <p>Buscando cotações ao vivo...</p>
   </div>
 
-  <!-- =============================================
-       GRID — os cards das criptomoedas ficam aqui
-       ============================================= -->
+  <!-- ==========================================================================
+       Grade Responsiva de Cartões de Criptomoedas
+       ========================================================================== -->
+  <!-- Contêiner em grid onde cada criptomoeda retornada pela API será renderizada -->
   <div class="grid" id="grid"></div>
 
-  <!-- =============================================
-       RODAPÉ
-       ============================================= -->
+  <!-- ==========================================================================
+       Rodapé Informativo
+       ========================================================================== -->
   <footer>
+    <!-- Menção da fonte de dados da API pública -->
     <p>Dados fornecidos pela <strong>CoinGecko API</strong> — gratuita e sem chave de acesso.</p>
+    <!-- Detalhes do intervalo de atualização e moeda base -->
     <p>Atualização automática a cada <strong>60 segundos</strong>. Preços em dólar americano (USD).</p>
   </footer>
 
-  <!-- JS sempre antes de fechar o body -->
+  <!-- Inclusão do script JavaScript principal com a lógica da aplicação -->
   <script src="cripto.js"></script>
 
 </body>

@@ -1,0 +1,258 @@
+/* ==========================================================================
+   Reset e Estilos Gerais
+   ========================================================================== */
+* {
+  /* Remove margens externas padrão */
+  margin: 0;
+  /* Remove preenchimentos internos padrão */
+  padding: 0;
+  /* Inclui padding e bordas no modelo de caixa */
+  box-sizing: border-box;
+  /* Tipografia limpa sans-serif */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Fundo escuro estilo dark mode confortável para desenvolvedores */
+body {
+  background-color: #202124;
+}
+
+/* ==========================================================================
+   Cabeçalho Superior (Header)
+   ========================================================================== */
+header {
+  /* Linha divisória inferior sutil */
+  border-bottom: 1px solid #3c4043;
+  /* Espaçamento interno vertical de 1rem e lateral de 2rem */
+  padding: 1rem 2rem;
+  /* Cor do texto em branco */
+  color: #fff;
+  /* Layout flexível horizontal */
+  display: flex;
+  /* Alinha os itens verticalmente ao centro */
+  align-items: center;
+  /* Distribui os elementos com espaçamento uniforme */
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Contêiner da barra de pesquisa */
+#search-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Campo de busca de notas */
+#search-input {
+  /* Fundo cinza escuro para destaque no header */
+  background-color: #525356;
+  /* Cantos arredondados */
+  border-radius: 5px;
+  /* Sem borda nativa */
+  border: none;
+  /* Preenchimento interno */
+  padding: 10px 14px;
+  /* Texto em negrito */
+  font-weight: bold;
+  /* Cor do texto */
+  color: #ddd;
+  /* Largura fixa de 400px */
+  width: 400px;
+  outline: none;
+  transition: background-color 0.3s;
+}
+
+#search-input:focus {
+  background-color: #636569;
+}
+
+/* Cor do placeholder do campo de pesquisa */
+#search-input::placeholder {
+  color: #bbb;
+}
+
+/* Botão de exportação para CSV */
+#export-notes {
+  /* Fundo escuro */
+  background-color: #333;
+  /* Borda branca de destaque */
+  border: 2px solid #fff;
+  /* Bordas arredondadas */
+  border-radius: 4px;
+  /* Texto branco */
+  color: #fff;
+  /* Preenchimento do botão */
+  padding: 6px 16px;
+  /* Cursor pointer indicando ação */
+  cursor: pointer;
+  /* Transição suave no hover */
+  transition: 0.4s;
+  font-weight: 500;
+}
+
+/* Efeito ao passar o mouse sobre o botão de exportar */
+#export-notes:hover {
+  /* Inverte as cores (fundo branco com texto escuro) */
+  background-color: #fff;
+  color: #333;
+}
+
+/* ==========================================================================
+   Formulário de Nova Nota (Add Note)
+   ========================================================================== */
+#add-note-container {
+  /* Layout flexível para colocar input e botão de adicionar lado a lado */
+  display: flex;
+  /* Largura fixa de 400px alinhada com a busca */
+  width: 400px;
+  /* Margem centralizada no topo */
+  margin: 1.5rem auto 0;
+  /* Espaço de 1rem entre input e botão */
+  gap: 1rem;
+}
+
+#add-note-container input,
+#add-note-container button {
+  padding: 10px;
+  border-radius: 5px;
+}
+
+/* Campo de digitação da nova nota */
+#add-note-container input {
+  /* Ocupa todo o espaço restante */
+  flex: 1;
+  /* Fundo transparente */
+  background-color: transparent;
+  /* Borda sutil cinza */
+  border: 1px solid #525356;
+  /* Texto branco */
+  color: #fff;
+  outline: none;
+}
+
+#add-note-container input:focus {
+  border-color: #8ab4f8;
+}
+
+/* Botão de adicionar nota */
+#add-note-container button {
+  cursor: pointer;
+  background-color: #333;
+  color: #fff;
+  border: 1px solid #525356;
+  transition: background-color 0.3s;
+}
+
+#add-note-container button:hover {
+  background-color: #444;
+}
+
+/* ==========================================================================
+   Grade de Notas (Notes Grid)
+   ========================================================================== */
+#notes-container {
+  /* Grid CSS responsivo preenchendo colunas de no mínimo 250px */
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 250px);
+  /* Preenchimento da grade */
+  padding: 2rem;
+  /* Espaçamento de 2rem entre os cartões de notas */
+  gap: 2rem;
+  /* Centraliza a grade na página */
+  justify-content: center;
+}
+
+/* Estilo individual de cada nota (post-it) */
+.note {
+  /* Altura mínima do post-it */
+  min-height: 200px;
+  /* Preenchimento interno */
+  padding: 1rem;
+  /* Borda cinza suave */
+  border: 1px solid #525356;
+  /* Fundo escuro */
+  background-color: #202124;
+  /* Cantos arredondados */
+  border-radius: 10px;
+  /* Texto em branco */
+  color: #fff;
+  /* Posição relativa para ancorar os botões de ação absolutos */
+  position: relative;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.note:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Área de texto editável da nota */
+.note textarea {
+  background-color: transparent;
+  /* Impede redimensionamento manual que quebre o layout */
+  resize: none;
+  color: #fff;
+  border: none;
+  /* Ocupa a altura do cartão descontando os ícones */
+  height: 80%;
+  width: 100%;
+  outline: none;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+/* Ícone de fixar nota (alfinete/pin) */
+.note .bi-pin {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  background-color: #333;
+  padding: 5px;
+  border-radius: 3px;
+  color: #fff;
+}
+
+/* Ícone de excluir nota (X) e duplicar nota (File Add) */
+.note .bi-x-lg,
+.note .bi-file-earmark-plus {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 5px;
+  color: #9aa0a6;
+  /* Ocultos por padrão até que o mouse passe sobre a nota */
+  opacity: 0;
+  transition: 0.3s;
+}
+
+/* Posicionamento do ícone de duplicar logo abaixo do fechar */
+.note .bi-file-earmark-plus {
+  top: 40px;
+}
+
+/* Revela os ícones de ação ao passar o mouse sobre a nota */
+.note:hover .bi-x-lg,
+.note:hover .bi-file-earmark-plus {
+  opacity: 1;
+}
+
+.note .bi-x-lg:hover,
+.note .bi-file-earmark-plus:hover {
+  color: #fff;
+}
+
+/* Estilo para notas fixadas no topo (pinned) */
+.note.fixed {
+  /* Cor de fundo diferenciada mais clara para indicar prioridade/fixação */
+  background-color: #3c3c3f;
+  border-color: #8ab4f8;
+}
+
+.note.fixed .bi-pin {
+  color: #8ab4f8;
+}

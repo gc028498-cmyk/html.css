@@ -1,0 +1,64 @@
+<!-- Declaração padrão do tipo de documento HTML5 -->
+<!DOCTYPE html>
+<!-- Elemento raiz HTML configurando idioma para português do Brasil -->
+<html lang="pt-BR">
+  <!-- Cabeçalho do documento com metadados, ícones, CSS e scripts -->
+  <head>
+    <!-- Codificação de caracteres UTF-8 para suporte a acentos -->
+    <meta charset="UTF-8" />
+    <!-- Compatibilidade com o modo de renderização do Internet Explorer/Edge legados -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <!-- Configuração para garantir layout fluido em dispositivos móveis -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Título exibido na aba do navegador -->
+    <title>DevNotes - Bloco de Anotações Inteligente</title>
+
+    <!-- Importação da biblioteca de ícones vetoriais Bootstrap Icons via CDN -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.1/font/bootstrap-icons.css"
+    />
+
+    <!-- Importação da folha de estilos CSS personalizada -->
+    <link rel="stylesheet" href="css/styles.css" />
+
+    <!-- Script JavaScript com atributo defer para execução após montagem da árvore DOM -->
+    <script src="js/scripts.js" defer></script>
+  </head>
+  <!-- Corpo da aplicação de notas -->
+  <body>
+    <!-- Cabeçalho superior contendo o logotipo, barra de pesquisa e botão de exportação -->
+    <header>
+      <!-- Logotipo da aplicação -->
+      <h1>DevNotes</h1>
+
+      <!-- Contêiner da barra de busca de notas em tempo real -->
+      <div id="search-container">
+        <!-- Ícone de lupa do Bootstrap Icons -->
+        <i class="bi bi-search"></i>
+        <!-- Campo de entrada para filtrar notas pelo texto digitado -->
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Busque por uma nota..."
+        />
+      </div>
+
+      <!-- Botão para exportar todas as anotações salvas em formato CSV (planilha) -->
+      <button id="export-notes">
+        Exportar CSV <i class="bi bi-download"></i>
+      </button>
+    </header>
+
+    <!-- Formulário/barra central para criação de novas anotações -->
+    <div id="add-note-container">
+      <!-- Campo de texto onde o usuário digita o conteúdo da nova nota -->
+      <input type="text" id="note-content" placeholder="O que deseja anotar?" />
+      <!-- Botão de adição com ícone de mais '+' -->
+      <button class="add-note" title="Adicionar nota"><i class="bi bi-plus-lg"></i></button>
+    </div>
+
+    <!-- Contêiner em grid onde as notas criadas são renderizadas dinamicamente -->
+    <div id="notes-container"></div>
+  </body>
+</html>

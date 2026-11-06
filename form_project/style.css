@@ -1,133 +1,246 @@
-/* reset */
-*{
-    margin: 10;
+/* ==========================================================================
+   Reset e Estilos Básicos
+   ========================================================================== */
+* {
+    /* Margem padrão de espaçamento */
+    margin: 0;
+    /* Remove preenchimentos internos nativos */
     padding: 0;
+    /* Modelo de caixa onde bordas e paddings são absorvidos no tamanho */
+    box-sizing: border-box;
+    /* Tipografia sans-serif padrão para formulários corporativos */
     font-family: Arial, Helvetica, sans-serif;
 }
 
+/* Cor de fundo lilás suave para destaque do cartão branco central */
 body {
     background-color: #f0ebf8;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5 {
+/* Cores de títulos hierárquicos */
+h1, h2, h3, h4, h5 {
     color: #333;
 }
 
+/* Cores de parágrafos e rótulos de campos */
 p, label {
     color: #444;
 }
 
+/* ==========================================================================
+   Estilização dos Campos de Formulário
+   ========================================================================== */
 input {
-    border:none;
+    /* Remove as bordas padrão */
+    border: none;
+    /* Aplica apenas uma linha inferior cinza sutil (estilo Material Design) */
     border-bottom: 1px solid #ccc;
+    /* Preenchimento vertical para conforto na digitação */
     padding: 10px 0;
+    background-color: transparent;
+    outline: none;
+    transition: border-color 0.3s;
 }
 
+input:focus {
+    border-bottom-color: #673ab7;
+}
+
+/* Largura padronizada para campos de texto, números, data, arquivo e textarea */
 input[type="text"],
-input[type="numer"],
+input[type="number"],
 input[type="date"],
 input[type="file"],
 textarea {
-    width: 400px;
+    width: 100%;
+    max-width: 450px;
 }
 
-textarea{
-padding: 10px 5px;
-
+/* Área de texto de descrição */
+textarea {
+    padding: 10px 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    resize: vertical;
+    outline: none;
 }
-/* page header*/
 
+textarea:focus {
+    border-color: #673ab7;
+}
+
+/* ==========================================================================
+   Cabeçalho Superior da Página (Header Roxo)
+   ========================================================================== */
 .header {
-    height: 80px;
-    padding: 10px;
+    /* Altura da barra superior */
+    height: 120px;
+    /* Preenchimento interno */
+    padding: 20px 40px;
+    /* Roxo característico (estilo Material Design Purple) */
     background-color: #673ab7;
 }
+
 .header h3 {
+    /* Texto na cor branca */
     color: #fff;
     margin-top: 0;
+    font-size: 1.4rem;
 }
 
-/*Form container*/
+/* ==========================================================================
+   Contêiner do Formulário (Card Central Elevado)
+   ========================================================================== */
 .form-container {
+    /* Fundo branco limpo */
     background-color: #fdfdfd;
-    width: 60%;
-    margin-left: 300px;
-    position: relactive;
-    top: -62px;
+    /* Largura de 80% até o máximo de 750px */
+    width: 90%;
+    max-width: 750px;
+    /* Centraliza horizontalmente na tela */
+    margin: -40px auto 40px;
+    /* Posição relativa para elevação */
+    position: relative;
+    /* Cantos arredondados */
+    border-radius: 8px;
+    /* Sombra profunda dando destaque de profundidade */
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
 }
 
-/* form header*/
-.form-header{
-    border-bottom: 1px solid #dfdfdf;
-    height: 45px;
-}
-
-.form-header{
+/* Aba superior ativa dentro do formulário */
+.form-header {
+    /* Cor roxa de destaque */
     color: #673ab7;
+    /* Borda inferior roxa reforçada indicando aba selecionada */
     border-bottom: 2px solid #673ab7;
-    width: 100px;
+    /* Largura fixa da aba */
+    width: 120px;
+    /* Centraliza o texto na aba */
     text-align: center;
+    /* Centraliza a aba */
     margin: 0 auto;
+    /* Altura da linha de cabeçalho */
     height: 45px;
     line-height: 45px;
+    font-weight: bold;
 }
 
-/*Form body*/
+/* ==========================================================================
+   Corpo do Formulário (Campos, Labels e Opcionais)
+   ========================================================================== */
 .form-body {
+    /* Preenchimento interno de 30px */
     padding: 30px;
 }
 
 .form-title {
+    /* Margem inferior do título */
     margin-bottom: 15px;
+    font-size: 1.8rem;
 }
 
 .form-body p {
+    /* Margem inferior do texto de orientação */
     margin-bottom: 20px;
 }
 
+/* Destaque em vermelho para campos de preenchimento obrigatório */
 .required-field {
     color: #d80835;
+    font-weight: bold;
 }
 
+/* Bloco contendo cada grupo de entrada de dados */
 .box-input {
+    /* Espaçamento generoso entre cada pergunta do formulário */
     margin-bottom: 35px;
 }
 
+/* Classe utilitária para transformar elementos em blocos empilhados */
 .block {
     display: block;
+    margin-top: 8px;
 }
 
+/* Bloco de itens opcionais */
 .optional-box {
     display: inline-block;
     margin: 0;
 }
 
+/* Lista não ordenada de opcionais (checkboxes) */
 .optional-list li {
+    /* Remove marcadores de bolinhas da lista */
     list-style: none;
-    margin-bottom: 5px;
+    /* Espaço de 8px entre cada checkbox */
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.optional-list input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
 }
 
 .box-input p {
+    /* Margem inferior antes das opções de rádio ou checkbox */
     margin-bottom: 15px;
+    font-weight: bold;
 }
 
+/* ==========================================================================
+   Botão de Submissão do Formulário
+   ========================================================================== */
 .btn-submit {
+    /* Fundo roxo temático */
     background-color: #673ab7;
+    /* Texto em branco */
     color: #fff;
+    /* Borda transparente para animação no hover */
     border: 2px solid transparent;
-    width: 150px;
+    /* Largura e altura confortáveis de clique */
+    width: 180px;
     height: 50px;
+    /* Cursor de mãozinha */
     cursor: pointer;
+    /* Transforma o texto em letras maiúsculas */
     text-transform: uppercase;
-    transition: 0.5s;
+    /* Transição suave em hover */
+    transition: 0.3s;
+    font-weight: bold;
+    border-radius: 4px;
+    font-size: 0.95rem;
 }
 
+/* Efeito ao passar o cursor sobre o botão */
 .btn-submit:hover {
+    /* Inverte para fundo branco e borda/texto roxos */
     background-color: #fff;
     border-color: #673ab7;
     color: #673ab7;
+}
+
+/* ==========================================================================
+   Responsividade para Telas Menores
+   ========================================================================== */
+@media (max-width: 600px) {
+    .form-container {
+        width: 95%;
+        margin-top: -20px;
+    }
+
+    .form-body {
+        padding: 20px 15px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    input[type="file"],
+    textarea {
+        width: 100%;
+    }
 }

@@ -1,147 +1,268 @@
-/*Geral*/
-*{
+/* ==========================================================================
+   Estilos Gerais e Reset
+   Define as regras base de tipografia, espaçamento e comportamento dos links
+   ========================================================================== */
+* {
+    /* Remove preenchimentos internos padrão aplicados pelos navegadores */
     padding: 0;
+    /* Remove margens externas padrão de todos os elementos */
     margin: 0;
-    font-family: Georgia;
+    /* Define o modelo de dimensionamento onde padding e border estão inclusos na largura */
+    box-sizing: border-box;
+    /* Define a fonte Georgia (serifada) como padrão clássico e elegante para leitura */
+    font-family: Georgia, 'Times New Roman', Times, serif;
 }
 
+/* Remove os marcadores de bolinha/número padrão das listas não ordenadas */
 ul {
     list-style: none;
 }
 
+/* Estilização padrão para links de hipertexto */
 a {
+    /* Remove o sublinhado padrão dos links */
     text-decoration: none;
+    /* Define tom cinza escuro moderno para o texto do link */
     color: #444;
+    /* Anima suavemente a transição de cor em 0.4s */
     transition: 0.4s;
 }
 
+/* Efeito ao passar o cursor sobre qualquer link */
 a:hover {
+    /* Altera a cor do texto para azul claro no estado hover */
     color: #37a1f7;
 }
-/*Navbar*/
 
+/* ==========================================================================
+   Barra de Navegação Superior (Header / Navbar)
+   ========================================================================== */
 #navbar {
+    /* Espaçamento interno vertical de 1.5rem e horizontal de 2.5rem */
     padding: 1.5rem 2.5rem;
+    /* Linha cinza clara que divide o cabeçalho do restante do site */
     border-bottom: 2px solid #ddd;
 }
 
+/* Contêiner interno da barra de navegação para alinhamento e limite de largura */
 #navbar-inner {
+    /* Utiliza display flex para posicionamento horizontal dos elementos */
     display: flex;
+    /* Distribui logotipo na ponta esquerda e links na ponta direita */
     justify-content: space-between;
+    /* Alinha verticalmente logotipo e itens de menu ao centro */
     align-items: center;
+    /* Limita a largura máxima a 1200px para manter consistência em monitores ultrawide */
     max-width: 1200px;
+    /* Centraliza o contêiner horizontalmente na página */
     margin: 0 auto;
 }
 
+/* Lista de itens do menu de navegação */
 #nav-links {
+    /* Disposição flexível horizontal para os itens de menu */
     display: flex;
+    /* Espaço uniforme de 1rem entre cada link da navegação */
     gap: 1rem;
 }
 
-/*Conteúdo principal*/
+/* ==========================================================================
+   Layout Principal (Conteúdo em Duas Colunas: Artigos + Barra Lateral)
+   ========================================================================== */
 .container {
+    /* Utiliza flexbox para criar o layout em duas colunas (artigos e sidebar) */
     display: flex;
+    /* Espaçamento generoso de 3rem entre as duas colunas */
     gap: 3rem;
+    /* Espaçamento interno superior/inferior de 2rem e lateral de 2.5rem */
     padding: 2rem 2.5rem;
+    /* Limita a largura do conteúdo a 1200px */
     max-width: 1200px;
+    /* Centraliza o bloco na viewport */
     margin: 0 auto;
 }
 
+/* Coluna principal contendo os artigos (postagens do blog) */
+#posts-container,
 #post-container {
+    /* Ocupa 3 partes da proporção total flexível (coluna mais larga) */
     flex: 3 1 0;
 }
 
+/* Estilo individual de cada artigo (post) */
 .post {
+    /* Espaçamento inferior de 2.5rem para separar uma postagem da seguinte */
     margin-bottom: 2.5rem;
 }
 
+/* Imagens destacadas de cada artigo */
 .post img {
+    /* A imagem preenche 100% da largura da coluna do artigo */
     width: 100%;
+    /* Mantém a proporção da imagem sem distorções */
+    height: auto;
+    /* Afasta a imagem do título que vem logo abaixo */
     margin-bottom: 1rem;
+    /* Cantos levemente arredondados para acabamento moderno */
+    border-radius: 4px;
 }
 
+/* Espaçamento inferior unificado para título, descrição e autor */
 .title,
 .description,
 .author {
     margin-bottom: 1rem;
 }
 
+/* Título de cada postagem */
 .title {
+    /* Tamanho de fonte proeminente (2rem) para chamar atenção na leitura */
     font-size: 2rem;
 }
 
+/* Nome do autor da postagem */
 .author {
+    /* Tom de cinza bem escuro para legibilidade */
     color: #333;
+    /* Texto em negrito para destacar a autoria */
     font-weight: bold;
 }
 
-/*Barra lateral*/
+/* ==========================================================================
+   Barra Lateral (Sidebar: Busca, Categorias e Tags)
+   ========================================================================== */
 #sidebar {
+    /* Ocupa 1 parte da proporção flexível (coluna mais estreita) */
     flex: 1 1 0;
 }
 
+/* Estilização em cartão compartilhado para os blocos da sidebar */
 #search-bar,
 #categories,
-#tags {
+#tags,
+.tags {
+    /* Preenchimento interno de 1.5rem em todas as direções */
     padding: 1.5rem;
+    /* Borda sutil delimitando o bloco */
     border: 1px solid #ddd;
+    /* Margem inferior de 1rem separando os cartões */
     margin-bottom: 1rem;
+    /* Cantos levemente arredondados */
+    border-radius: 4px;
 }
 
+/* Cabeçalhos H4 dentro dos cartões da barra lateral */
 #search-bar h4,
 #categories h4,
-#tags h4 {
+#tags h4,
+.tags h4 {
+    /* Margem inferior de 1.5rem para distanciar do conteúdo do cartão */
     margin-bottom: 1.5rem;
+    /* Tamanho de fonte expressivo de 1.6rem */
     font-size: 1.6rem;
 }
 
+/* Formulário de busca */
 #search-bar form {
+    /* Disposição flexível para colocar o campo de texto e o botão lado a lado */
     display: flex;
 }
 
+/* Campo de entrada de busca */
 #search-bar input {
+    /* Preenchimento interno confortável para digitação */
     padding: 0.5rem 1rem;
+    /* Borda cinza suave */
     border: 1px solid #ddd;
+    /* Expande o campo de digitação para ocupar o espaço disponível */
+    flex: 1;
 }
 
-#search-bar input [type="submit"] {
+/* Botão de envio do formulário de busca */
+#search-bar input[type="submit"] {
+    /* Cursor em formato de mãozinha para indicar clique */
     cursor: pointer;
+    /* Cor de fundo azul destacada */
     background-color: #37a1f7;
+    /* Texto na cor branca */
     color: #fff;
+    /* Remove a borda padrão do botão */
     border: none;
+    /* Preenchimento interno para botão equilibrado */
+    padding: 0.5rem 1rem;
+    /* Transição suave de opacidade no hover */
+    transition: 0.3s;
 }
 
+#search-bar input[type="submit"]:hover {
+    /* Escurece levemente o azul no hover */
+    background-color: #268bd8;
+}
+
+/* Itens da lista de categorias */
 #categories li {
+    /* Espaçamento inferior de 1rem entre as opções */
     margin-bottom: 1rem;
 }
 
+/* Contêiner de tags (nuvem de palavras) */
 #tags-container {
+    /* Disposição flexível para alinhar as tags horizontalmente */
     display: flex;
+    /* Permite que as tags quebrem para a linha seguinte quando não couberem */
     flex-wrap: wrap;
+    /* Espaçamento de 0.5rem entre cada tag */
     gap: 0.5rem;
 }
 
+/* Pílulas de tags individuais */
 #tags-container a {
+    /* Fundo cinza suave criando o formato de pílula/badge */
     background-color: #ddd;
+    /* Preenchimento vertical de 0.5rem e horizontal de 0.7rem */
     padding: 0.5rem 0.7rem;
+    /* Cantos arredondados de 0.3rem */
     border-radius: 0.3rem;
 }
 
+#tags-container a:hover {
+    /* Cor de fundo azul com texto branco ao passar o mouse */
+    background-color: #37a1f7;
+    color: #fff;
+}
+
+/* ==========================================================================
+   Rodapé Institucional (Footer)
+   ========================================================================== */
 #footer {
+    /* Linha divisória superior */
     border-top: 2px solid #ddd;
+    /* Preenchimento interno espaçoso de 3rem */
     padding: 3rem;
+    /* Centraliza todo o texto do rodapé */
     text-align: center;
 }
 
+/* Título e parágrafos dentro do rodapé */
 #footer h2,
 #footer p {
+    /* Margem inferior de 1rem entre as linhas de informação */
     margin-bottom: 1rem;
 }
 
-/*Responsivo*/
-
+/* ==========================================================================
+   Responsividade (Media Queries)
+   Ajustes para dispositivos móveis com tela de até 450px
+   ========================================================================== */
 @media (max-width: 450px) {
+    /* Permite que as colunas quebrem linha, ficando empilhadas verticalmente */
     .container {
         flex-wrap: wrap;
+        padding: 1.5rem 1rem;
+    }
+
+    #navbar-inner {
+        flex-direction: column;
+        gap: 1rem;
     }
 }

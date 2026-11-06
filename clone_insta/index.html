@@ -1,78 +1,130 @@
+<!-- Declaração do tipo de documento HTML5 -->
 <!DOCTYPE html>
-<html lang="en">
+<!-- Elemento raiz definindo o idioma como português do Brasil -->
+<html lang="pt-BR">
+<!-- Cabeçalho do documento contendo metadados, título, favicon e CSS -->
 <head>
+    <!-- Codificação universal UTF-8 para suporte a caracteres e acentuação -->
     <meta charset="UTF-8">
+    <!-- Configuração de viewport para perfeita renderização responsiva em telas móveis -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Instagram</title>
+    <!-- Título que identifica a página na aba do navegador -->
+    <title>Instagram • Entrar ou Cadastrar-se</title>
+    <!-- Importação do arquivo de estilos CSS com o design fiel à interface do Instagram -->
     <link rel="stylesheet" href="css/styles.css">
+    <!-- Ícone da aplicação (Favicon) exibido na aba do navegador -->
     <link rel="shortcut icon" href="img/favicon.png" type="image/x-icon">
-    </head>
-    <body>
+</head>
+<!-- Corpo do documento com a estrutura principal da página de autenticação -->
+<body>
+    <!-- Tag semântica <main> contendo a área central de login e banners -->
     <main>
+        <!-- Contêiner principal com layout flexível dividindo banner à esquerda e formulário à direita -->
         <div id="main-container">
-            <!-- Banner Container -->
+            <!-- Coluna da esquerda: Banner ilustrativo do mockup de smartphones -->
             <div id="banner-container">
+                <!-- Imagem dos aparelhos demonstrando a interface do app móvel -->
                 <img src="img/banner2.png" alt="Crie uma conta no Instagram">
             </div>
-            <!-- Login e registro -->
-             <div id="form-container">
+
+            <!-- Coluna da direita: Contêiner dos formulários e links de autenticação -->
+            <div id="form-container">
+                <!-- Caixa branca principal de login (Form Box) -->
                 <div id="form-box">
+                    <!-- Logotipo tipográfico clássico do Instagram -->
                     <img id="logo-insta" src="img/logo_instagram.png" alt="Instagram"/>
+
+                    <!-- Formulário de autenticação de usuário -->
                     <form id="login-form">
+                        <!-- Campo de entrada para telefone, usuário ou e-mail cadastrado -->
                         <input 
-                        type="text"
-                        name="username" 
-                        placeholder="Número de telefone, usuário ou e-mail" 
+                            type="text"
+                            name="username" 
+                            placeholder="Número de telefone, usuário ou e-mail" 
+                            autocomplete="username"
                         />
-                        <input type="password" name="password" placeholder="Senha" />
+                        <!-- Campo de entrada seguro para a senha -->
+                        <input 
+                            type="password" 
+                            name="password" 
+                            placeholder="Senha" 
+                            autocomplete="current-password"
+                        />
+                        <!-- Botão de submissão do formulário de login -->
                         <input type="submit" value="Entrar" />
                     </form>
+
+                    <!-- Linha divisória horizontal com o texto 'OU' centralizado -->
                     <div class="separator">
+                        <!-- Traço de linha fina cinza -->
                         <div class="line"></div>
+                        <!-- Texto do separador sobreposto à linha -->
                         <span>Ou</span>
                     </div>
+
+                    <!-- Bloco de links secundários de login alternativo e recuperação de conta -->
                     <div id="other-links">
+                        <!-- Botão de autenticação social via Facebook -->
                         <div id="facebook-login">
+                            <!-- Link de redirecionamento para o login do Facebook -->
                             <a href="#">
-                            <img src="img/logo_facebook.svg" alt="Facebook Login">
-                            <span>Entrar com o Facebook</span>
+                                <!-- Ícone vetorial oficial do Facebook -->
+                                <img src="img/logo_facebook.svg" alt="Facebook Login">
+                                <!-- Texto da chamada de login social -->
+                                <span>Entrar com o Facebook</span>
                             </a>
                         </div>
+                        <!-- Link para recuperação de senha esquecida -->
                         <div id="forgot-pass">
                             <a href="#">Esqueceu a senha?</a>
                         </div>
                     </div>
                 </div>
-                        <div id="register-container">
-                                <p>Não tem uma conta? <a href="#">Cadastre-se</a></p>
-                            </div>
-                            <div id="get-app-container">
-                                <p>Obtenha o aplicativo.</p>
-                                <a href="#">
-                                    <img src="img/apple_btn.png" alt="Apple Store">
-                                </a>
-                                <a href="#">
-                                    <img src="img/gplay_btn.png" alt="Google Play">
-                                </a>
-                    </div>
+
+                <!-- Caixa secundária para novos usuários convidando ao cadastro -->
+                <div id="register-container">
+                    <!-- Mensagem com link para a página de inscrição -->
+                    <p>Não tem uma conta? <a href="#">Cadastre-se</a></p>
+                </div>
+
+                <!-- Seção com botões de download do app nas lojas oficiais -->
+                <div id="get-app-container">
+                    <!-- Texto convidando ao download do aplicativo -->
+                    <p>Obtenha o aplicativo.</p>
+                    <!-- Botão/badge da App Store (iOS) -->
+                    <a href="#">
+                        <img src="img/apple_btn.png" alt="Disponível na Apple Store">
+                    </a>
+                    <!-- Botão/badge do Google Play (Android) -->
+                    <a href="#">
+                        <img src="img/gplay_btn.png" alt="Disponível no Google Play">
+                    </a>
+                </div>
+            </div>
+        </div>
     </main>
+
+    <!-- Rodapé semântico institucional da página com links e copyright -->
     <footer>
+        <!-- Navegação com os links institucionais da Meta/Instagram -->
         <nav>
             <ul id="footer-links">
-                    <li><a href="#">Meta</a></li>
-                    <li><a href="#">Sobre</a></li>
-                    <li><a href="#">Blog</a></li>
-                    <li><a href="#">Ajuda</a></li>
-                    <li><a href="#">API</a></li>
-                    <li><a href="#">Privacidade</a></li>
-                    <li><a href="#">Termos</a></li>
-                    <li><a href="#">Principais Contas</a></li>
-                    <li><a href="#">Hashtags</a></li>
-                    <li><a href="#">Localização</a></li>
-                    <li><a href="#">Instagram Lite</a></li>
+                <!-- Links institucionais padrão -->
+                <li><a href="#">Meta</a></li>
+                <li><a href="#">Sobre</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Ajuda</a></li>
+                <li><a href="#">API</a></li>
+                <li><a href="#">Privacidade</a></li>
+                <li><a href="#">Termos</a></li>
+                <li><a href="#">Principais Contas</a></li>
+                <li><a href="#">Hashtags</a></li>
+                <li><a href="#">Localização</a></li>
+                <li><a href="#">Instagram Lite</a></li>
             </ul>
         </nav>
-            <p id="copyright">&copy;2026 Instagram from Meta</p>
-        </footer>
-    </body>
+        <!-- Aviso legal de copyright e pertencimento ao grupo Meta -->
+        <p id="copyright">&copy; 2026 Instagram from Meta</p>
+    </footer>
+</body>
 </html>

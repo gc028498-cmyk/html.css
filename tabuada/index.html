@@ -1,0 +1,56 @@
+<!-- Declaração do tipo de documento HTML5 -->
+<!DOCTYPE html>
+<!-- Elemento raiz definindo o idioma como português do Brasil -->
+<html lang="pt-BR">
+<!-- Cabeçalho do documento com metadados, viewport, título, estilos e scripts -->
+<head>
+    <!-- Define a codificação universal de caracteres como UTF-8 -->
+    <meta charset="UTF-8">
+    <!-- Configuração de escala da viewport para renderização fluida em dispositivos móveis -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Título exibido na aba do navegador -->
+    <title>Tabuada Interativa com JavaScript</title>
+    <!-- Folha de estilos CSS da tabuada -->
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Script JavaScript com atributo defer para execução após o carregamento da árvore DOM -->
+    <script src="js/scripts.js" defer></script>
+</head>
+<!-- Corpo da aplicação de cálculo de tabuada -->
+<body>
+    <!-- Título principal com instrução de uso para o usuário -->
+    <h2>Digite o número e confirme para gerar uma tabuada</h2>
+
+    <!-- Formulário contendo os campos de configuração da tabuada -->
+    <form id="multiplication-form">
+        <!-- Campo: Número base da tabuada -->
+        <div class="form-control">
+            <!-- Rótulo do campo número base -->
+            <label for="number">Tabuada do:</label>
+            <!-- Entrada numérica onde o usuário digita o multiplicando (ex: 7) -->
+            <input type="number" id="number" name="number" placeholder="3" required>
+        </div>
+
+        <!-- Campo: Limite multiplicador -->
+        <div class="form-control">
+            <!-- Rótulo do campo multiplicador limite -->
+            <label for="multiplicator">Multiplicar até:</label>
+            <!-- Entrada numérica definindo o valor máximo (padrão: 10) -->
+            <input type="number" id="multiplicator" name="multiplicator" value="10" required/>
+        </div>
+
+        <!-- Botão de submissão do formulário -->
+        <input type="submit" value="Gerar tabuada">
+    </form>
+
+    <!-- Contêiner principal onde o resultado da tabuada é renderizado -->
+    <div id="multiplication-table">
+        <!-- Título que exibe dinamicamente o número selecionado dentro da tag <span> -->
+        <h2 id="multiplication-title">Tabuada do número: <span></span></h2>
+        <!-- Caixa onde as linhas de operações calculadas são injetadas pelo JavaScript -->
+        <div id="multiplication-operations">
+            <!-- Mensagem de estado inicial antes do cálculo -->
+            <p>Informe um número para calcular uma tabuada...</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!-- Declaração do padrão HTML5 para o navegador -->
+<!DOCTYPE html>
+<!-- Tag raiz do documento HTML definindo idioma português do Brasil -->
+<html lang="pt-BR">
+<!-- Cabeçalho contendo metadados, links de fontes, folhas de estilo e scripts -->
+<head>
+    <!-- Define a codificação universal de caracteres como UTF-8 -->
+    <meta charset="UTF-8">
+    <!-- Configuração para tornar o layout responsivo e fluido em qualquer tamanho de tela -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Título exibido na aba do navegador -->
+    <title>Calculadora de IMC com JavaScript</title>
+    <!-- Folha de estilo externa com as regras visuais da calculadora -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Pré-conexão com servidores do Google Fonts para otimização de performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Importação das famílias tipográficas Lato e Roboto -->
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <!-- Script JavaScript com defer para execução após o carregamento da árvore DOM -->
+    <script src="js/scripts.js" defer></script>
+</head>
+<!-- Corpo da página com os componentes da aplicação -->
+<body>
+    <!-- Contêiner principal centralizado na tela que abriga os formulários e resultados -->
+    <div class="container">
+        <!-- Caixa do formulário de cálculo (visível inicialmente) -->
+        <div id="calc-container">
+            <!-- Título do formulário de cálculo -->
+            <h2>Calculadora de IMC</h2>
+            <!-- Formulário que agrupa os campos de entrada de altura e peso -->
+            <form id="imc-form">
+                <!-- Contêiner de agrupamento vertical dos campos de entrada -->
+                <div class="form-inputs fomr-inputs">
+                    <!-- Grupo de entrada da Altura -->
+                    <div class="form-control">
+                        <!-- Rótulo do campo de altura vinculado pelo atributo 'for' -->
+                        <label for="height">Altura (m):</label>
+                        <!-- Campo de texto para digitação da altura com placeholder exemplificativo -->
+                        <input type="text" id="height" name="height" placeholder="Exemplo 1,75">
+                    </div>
+                    <!-- Grupo de entrada do Peso -->
+                    <div class="form-control">
+                        <!-- Rótulo do campo de peso vinculado ao input 'weight' -->
+                        <label for="weight">Peso (kg):</label>
+                        <!-- Campo de texto para digitação do peso corporal -->
+                        <input type="text" id="weight" name="weight" placeholder="Exemplo 70,5">
+                    </div>
+                </div>
+                <!-- Barra de botões de ação do formulário -->
+                <div class="action-control">
+                    <!-- Botão primário para disparar o cálculo do IMC -->
+                    <button id="calc-btn">Calcular</button>
+                    <!-- Botão secundário para limpar os campos digitados -->
+                    <button id="clear-btn">Limpar</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Caixa de exibição do resultado (inicialmente oculta com a classe .hide) -->
+        <div id="result-container" class="hide">
+            <!-- Parágrafo com o valor numérico do IMC calculado injetado na tag span -->
+            <p id="imc-number">Seu IMC: <span></span></p>
+            <!-- Parágrafo com o diagnóstico descritivo da situação corporal (ex: Normal, Sobrepeso) -->
+            <p id="imc-info">Situação atual: <span></span></p>
+            <!-- Subtítulo convidando o usuário a verificar a tabela de referência -->
+            <h3>Confira as classificações:</h3>
+            <!-- Tabela comparativa gerada dinamicamente pelo JavaScript com os dados da OMS -->
+            <div id="imc-table">
+                <!-- Linha de cabeçalho da tabela de classificação -->
+                <div class="table-header">
+                    <h4>IMC</h4>
+                    <h4>Classificação</h4>
+                    <h4>Obesidade</h4>
+                </div>
+            </div>
+            <!-- Botão para voltar à tela inicial e realizar uma nova consulta -->
+            <button id="back-btn">Voltar</button>
+        </div>
+    </div>
+</body>
+</html>

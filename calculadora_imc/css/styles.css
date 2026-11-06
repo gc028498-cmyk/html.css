@@ -1,0 +1,241 @@
+/* ==========================================================================
+   Reset e Configurações Base
+   ========================================================================== */
+* {
+    /* Remove margens externas padrão de todos os elementos */
+    margin: 0;
+    /* Remove preenchimentos internos padrão */
+    padding: 0;
+    /* Define o modelo de caixa com padding e bordas inclusas no tamanho */
+    box-sizing: border-box;
+    /* Define a fonte limpa Lato como padrão */
+    font-family: "Lato", sans-serif; 
+}
+
+/* Corpo da página */
+body {
+    /* Fundo escuro azulado elegante */
+    background-color: #090e22;
+    /* Layout flexível para centralizar perfeitamente o card */
+    display: flex;
+    /* Centraliza na horizontal */
+    justify-content: center;
+    /* Centraliza na vertical */
+    align-items: center;
+    /* Garante altura mínima cobrindo 100% da viewport */
+    min-height: 100vh;
+    /* Cor do texto padrão em branco */
+    color: #fff;
+}
+
+/* ==========================================================================
+   Classes Utilitárias
+   ========================================================================== */
+/* Oculta elementos da interface com prioridade máxima */
+.hide {
+    display: none !important;
+}
+
+/* ==========================================================================
+   Contêiner Principal (Card Central)
+   ========================================================================== */
+.container {
+    /* Largura mínima do cartão para não espremer o conteúdo */
+    min-width: 400px;
+    /* Altura mínima garantindo proporção agradável */
+    min-height: 400px;
+    /* Fundo escuro em tom contrastante com o body */
+    background-color: #1d1e33;
+    /* Espaçamento interno em todos os lados */
+    padding: 2rem;
+    /* Cantos arredondados suaves */
+    border-radius: 8px;
+    /* Sombra profunda conferindo elevação e profundidade */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* ==========================================================================
+   Formulário de Cálculo de IMC
+   ========================================================================== */
+#calc-container h2 {
+    /* Centraliza o título */
+    text-align: center;
+    /* Margem inferior para afastar dos campos */
+    margin-bottom: 2rem;
+    /* Cor clara em destaque */
+    color: #f5f5f5;
+}
+
+/* Agrupamento dos campos de entrada */
+.form-inputs,
+.fomr-inputs {
+    /* Organização vertical dos inputs */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Garante que cada bloco de controle empilhe o label em cima e o input embaixo */
+.form-control {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+    width: 100%;
+}
+
+/* Rótulos dos campos de formulário */
+.form-control label {
+    font-weight: bold;
+    margin-bottom: 0.6rem;
+    color: #ccc;
+    font-size: 0.95rem;
+}
+
+/* Força os inputs a ocuparem 100% da largura do container */
+.form-control input {
+    width: 100%;
+    padding: 1rem 0.5rem;
+    font-size: 1rem;
+    border: 1px solid #444;
+    background-color: #0b0f24;
+    color: #fff;
+    border-radius: 4px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.form-control input:focus {
+    border-color: #f44236;
+}
+
+/* Linha com os botões de ação */
+.action-control {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2rem;
+    gap: 1rem;
+}
+
+/* Estilo geral de todos os botões */
+button {
+    text-transform: uppercase;
+    padding: 1rem 1.5rem;
+    background-color: #f44236;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    opacity: 0.9;
+    flex: 1;
+    font-weight: bold;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+    transition: opacity 0.3s, transform 0.1s;
+}
+
+/* Efeito ao passar o mouse sobre botões */
+button:hover {
+    opacity: 1;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* Botão secundário de limpar campos */
+#clear-btn {
+    background-color: #444;
+}
+
+/* ==========================================================================
+   Painel de Exibição dos Resultados e Classificações
+   ========================================================================== */
+#result-container {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+/* Número do IMC destacado */
+#imc-number {
+    font-size: 2.4rem;
+    margin-bottom: 0.6rem;
+    font-weight: bold;
+}
+
+/* Texto informativo da situação (ex: Normal, Magreza, Obesidade) */
+#imc-info {
+    font-size: 1.4rem;
+    color: #ccc;
+    font-weight: 500;
+}
+
+/* Título da seção da tabela de classificação */
+#result-container h3 {
+    margin-top: 1rem;
+    color: #dfdfdf;
+    font-size: 1.1rem;
+}
+
+/* Contêiner da tabela de referência */
+#imc-table {
+    margin: 1.5rem 0;
+    font-size: 0.85rem;
+}
+
+/* Linha de cabeçalho da tabela */
+.table-header {
+    font-weight: bold;
+    color: #ccc;
+}
+
+/* Linhas da tabela compartilhando flexbox e borda divisória */
+.table-header,
+.table-data {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #444;
+    text-align: center;
+}
+
+/* Colunas individuais da tabela ocupando proporção uniforme */
+.table-header h4,
+.table-data p {
+    flex: 1;
+}
+
+/* Terceira coluna (grau de obesidade) com largura máxima definida */
+.table-header h4:nth-child(3),
+.table-data p:nth-child(3) {
+    max-width: 80px;
+}
+
+/* Botão de retorno centralizado */
+#back-btn {
+    align-self: center;
+    max-width: 200px;
+}
+
+/* ==========================================================================
+   Cores Semânticas de Classificação do IMC
+   ========================================================================== */
+/* Faixa ideal / saudável */
+.good {
+    color: #12db34;
+}
+
+/* Faixa de atenção leve (Magreza ou Sobrepeso) */
+.low {
+    color: #dbce12;
+}
+
+/* Faixa de atenção média (Obesidade Grau I) */
+.medium {
+    color: #db6212;
+}
+
+/* Faixa de alto risco (Obesidade Grave Grau II e III) */
+.high {
+    color: #db1912;
+}

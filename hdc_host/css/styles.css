@@ -1,39 +1,55 @@
-/*Geral*/
-
+/* ==========================================================================
+   Reset Global e Estilos Gerais
+   ========================================================================== */
 * {
+    /* Zera margens externas padrão do navegador */
     margin: 0;
+    /* Zera preenchimentos internos padrão */
     padding: 0;
-    font-family: Helvetica;
+    /* Tipografia clássica sans-serif Helvetica */
+    font-family: Helvetica, Arial, sans-serif;
+    /* Inclui borda e padding na largura e altura totais */
     box-sizing: border-box;
 }
 
-h1,
-h2,
-h3 {
+/* Cor escura elegante para títulos */
+h1, h2, h3 {
     color: #333;
 }
 
+/* Tom de cinza legível para parágrafos */
 p {
     color: #70747a;
 }
 
-/*Navbar - barra de navegação*/
+/* ==========================================================================
+   Barra de Navegação Superior (Navbar)
+   ========================================================================== */
 .navbar-container {
+    /* Largura total cobrindo a tela */
     width: 100%;
+    /* Altura fixa da barra */
     height: 80px;
+    /* Fundo grafite escuro corporativo */
     background-color: #232a31;
+    /* Preenchimento horizontal */
     padding: 0 2rem;
 }
 
+/* Elemento nav com posição relativa para ancorar os itens absolutos */
 nav {
     position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
+/* Logotipo da empresa */
 .logo {
     width: 50px;
     margin-top: 15px;
 }
 
+/* Lista de links de navegação alinhada à direita */
 .navbar-items {
     position: absolute;
     right: 0;
@@ -43,24 +59,29 @@ nav {
     display: inline-block;
 }
 
+/* Itens individuais de menu */
 .navbar-items li {
     display: inline-block;
     text-transform: uppercase;
     margin-left: 25px;
 }
 
+/* Links do menu */
 .navbar-items a {
     color: #FFF;
     text-decoration: none;
     transition: 0.5s;
+    font-size: 14px;
+    font-weight: 600;
 }
 
 .navbar-items a:hover {
     color: #ccc;
 }
 
+/* Botão de destaque 'Entrar' */
 .default-btn {
-    padding: 15px 20px;
+    padding: 12px 24px;
     background-color: #2cc76a;
     border-radius: 5px;
 }
@@ -70,15 +91,19 @@ nav {
     color: #fff;
 }
 
-/*Main banner*/
-
+/* ==========================================================================
+   Banner Principal (Hero Section)
+   ========================================================================== */
 .main-banner {
+    /* Imagem de fundo temática de servidores e conexões */
     background-image: url(../img/mainbanner.png);
     background-size: cover;
     background-position: center;
-    padding: 10rem 0 ;
+    /* Espaçamento vertical generoso criando imponência */
+    padding: 10rem 0;
 }
 
+/* Tipografia contrastante sobre a imagem do banner com sombra de texto */
 .main-banner h1,
 .main-banner p {
     color: #fff;
@@ -89,94 +114,116 @@ nav {
 
 .main-banner h1 {
     font-size: 54px;
+    margin-bottom: 10px;
 }
 
 .main-banner p {
     font-size: 32px;
 }
 
-/*Sevices*/
-.services-container{
+/* ==========================================================================
+   Seção de Diferenciais e Serviços
+   ========================================================================== */
+.services-container {
     padding: 5rem 0;
 }
 
-.services-container ul{
+.services-container ul {
     display: flex;
     width: 90%;
+    max-width: 1200px;
     margin: 0 auto;
+    gap: 20px;
 }
 
-.services-container li{
+.services-container li {
     flex: 1 1 200px;
     list-style: none;
     text-align: center;
     padding: 20px;
 }
 
-.fas{
+/* Ícones grandiosos do Font Awesome */
+.fas {
     font-size: 60px;
     margin-bottom: 15px;
 }
 
-.fa-shield-alt{
+/* Cores específicas de cada ícone */
+.fa-shield-alt {
     color: #2cc76a;
 }
 
-.fa-rocket{
+.fa-rocket {
     color: #ef3f29;
 }
 
-.fa-comments{
+.fa-comments {
     color: #ef8f29;
 }
 
 .services-container h3 {
     margin-bottom: 25px;
+    font-size: 22px;
 }
 
 .services-container p {
     line-height: 24px;
+    font-size: 15px;
 }
 
-/* prices and plans*/
+/* ==========================================================================
+   Tabela de Planos e Preços
+   ========================================================================== */
 .pricing-container {
-    padding: 5rem;
+    padding: 5rem 2rem;
     text-align: center;
+    background-color: #f8fafc;
 }
 
 .pricing-container h2 {
     font-size: 36px;
+    margin-bottom: 10px;
 }
 
+.pricing-container p,
 .princing-container p {
     font-size: 20px;
+    margin-bottom: 20px;
 }
 
 .plans-container {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     width: 90%;
+    max-width: 1200px;
     margin: 50px auto 0;
+    gap: 20px;
 }
 
+/* Cartão de plano individual */
 .plan {
     flex: 1;
     max-width: 275px;
-    margin: 0 20px;
+    margin: 0 10px;
 }
 
-.plan ul{
+.plan ul {
     padding: 0;
 }
 
+/* Linhas com características do plano */
 .plan li {
     list-style: none;
     height: 50px;
     line-height: 50px;
     background-color: #e8e9ea;
-    color:#333;
+    color: #333;
+    border-bottom: 1px solid #ddd;
+    font-size: 14px;
 }
 
+/* Medalhão circular com o preço do plano */
 .plan .price {
     width: 120px;
     height: 120px;
@@ -188,8 +235,11 @@ nav {
     margin: 0 auto -50px;
     font-size: 18px;
     position: relative;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
 }
 
+/* Cabeçalho do plano com o nome */
 .plan .plan-name {
     text-transform: uppercase;
     font-size: 20px;
@@ -197,22 +247,34 @@ nav {
     color: #fff;
     background-color: #202b34;
     padding: 50px 0;
+    height: auto;
+    line-height: normal;
 }
 
+/* Botão de ação inferior do plano */
 .plan .plan-btn {
     background-color: #2cc76a;
     color: #fff;
-    font-size: 24px;
+    font-size: 20px;
     height: 75px;
     line-height: 75px;
     cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
 }
 
+.plan .plan-btn:hover {
+    background-color: #23a958;
+}
+
+/* Destaque em vermelho para o plano recomendado */
 .plan .recommended {
     background-color: #f45c57;
 }
 
-/*Search Domain*/
+/* ==========================================================================
+   Pesquisa de Disponibilidade de Domínio
+   ========================================================================== */
 .searchdomain-container {
     background-color: #34454e;
     text-align: center;
@@ -240,9 +302,11 @@ nav {
 
 .searchdomain-container input[type="text"] {
     width: 60%;
+    max-width: 600px;
     padding: 20px;
     font-size: 20px;
     margin-bottom: 25px;
+    outline: none;
 }
 
 .searchdomain-container input[type="submit"] {
@@ -251,14 +315,18 @@ nav {
     color: #fff;
     font-size: 24px;
     cursor: pointer;
-    opacity: .8;
+    opacity: 0.9;
+    transition: opacity 0.3s;
+    border-radius: 5px;
 }
 
 .searchdomain-container input[type="submit"]:hover {
     opacity: 1;
 }
 
-/*Contact form*/
+/* ==========================================================================
+   Formulário de Contato Comercial
+   ========================================================================== */
 .contact-container {
     text-align: center;
     padding: 5rem 0 2rem 0;
@@ -276,12 +344,13 @@ nav {
 
 .contact-container input,
 .contact-container textarea {
-    width: 200px;
-    padding: 10px 20px ;
+    width: 220px;
+    padding: 10px 20px;
     font-size: 16px;
     border-radius: 5px;
     border: 1px solid #ccc;
     margin: 0 10px 20px;
+    outline: none;
 }
 
 .contact-container textarea {
@@ -289,6 +358,7 @@ nav {
     margin: 0 auto 20px;
     width: 470px;
     height: 150px;
+    resize: vertical;
 }
 
 .contact-container input[type="submit"] {
@@ -297,18 +367,31 @@ nav {
     background-color: #2cc76a;
     color: #fff;
     cursor: pointer;
+    border: none;
+    padding: 14px 28px;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: background-color 0.3s;
 }
 
-/* Footer*/
+.contact-container input[type="submit"]:hover {
+    background-color: #23a958;
+}
+
+/* ==========================================================================
+   Rodapé (Footer)
+   ========================================================================== */
 .footer {
     text-align: center;
     font-weight: bold;
-    margin: 20px 0 100px;
+    margin: 20px 0 60px;
+    color: #70747a;
 }
 
-/* Reponsavidade*/
-
-/* small laptop a partir de 1100px*/
+/* ==========================================================================
+   Responsividade (Media Queries)
+   ========================================================================== */
+/* Notebooks menores a partir de 1100px */
 @media (max-width: 1100px) {
     .plans-container {
         width: 95%;
@@ -319,18 +402,28 @@ nav {
     }
 }
 
-/*tablet 900px*/
+/* Tablets de até 900px */
 @media (max-width: 900px) {
     .main-banner p {
-        padding: 0 6rem;
+        padding: 0 4rem;
+        font-size: 24px;
     }
 
     .searchdomain-container {
-        padding: 2rem 4rem;
+        padding: 3rem 2rem;
+    }
+
+    .plans-container {
+        flex-wrap: wrap;
+    }
+
+    .plan {
+        flex: 1 1 45%;
+        margin-bottom: 40px;
     }
 }
 
-/* celular 576px*/
+/* Celulares de até 576px */
 @media (max-width: 576px) {
     html, body {
         overflow-x: hidden;
@@ -341,8 +434,13 @@ nav {
         margin-left: 10px;
     }
 
-    .main-banner p{
-        padding: 0 2rem;
+    .main-banner h1 {
+        font-size: 36px;
+    }
+
+    .main-banner p {
+        padding: 0 1rem;
+        font-size: 18px;
     }
 
     .services-container ul {
@@ -352,30 +450,31 @@ nav {
     .plans-container {
         flex-direction: column;
         width: 100%;
-        padding: 0 2rem;
+        padding: 0 1rem;
     }
 
     .plan {
         width: 100%;
         max-width: 100%;
-        margin-bottom: 15px;
+        margin-bottom: 30px;
     }
 
-    .searchdomain-container h2{
+    .searchdomain-container h2 {
         font-size: 28px;
     }
 
     .searchdomain-container input[type="text"] {
-        width: 100%;
+        width: 90%;
     }
 
     .contact-container {
-        padding: 3rem 2rem;
+        padding: 3rem 1rem;
     }
 
     .contact-container input,
     .contact-container textarea {
-        width: 100%;
-        margin: 10px 0;
+        width: 90%;
+        margin: 10px auto;
+        display: block;
     }
 }

@@ -1,127 +1,227 @@
-*{
+/* ==========================================================================
+   Reset Global
+   Remove margens e preenchimentos padrão e adota modelo box-sizing consistente
+   ========================================================================== */
+* {
+    /* Zera a margem externa padrão de todos os elementos */
     margin: 0;
+    /* Zera o preenchimento interno padrão de todos os elementos */
     padding: 0;
+    /* Inclui borda e padding no cálculo da largura/altura total */
     box-sizing: border-box;
-
 }
-/*flex container*/
+
+/* ==========================================================================
+   Estilização do Corpo da Página (Body / Flex Container)
+   ========================================================================== */
 body {
-    font-family: "Montserrat";
+    /* Define a família tipográfica Montserrat como padrão */
+    font-family: "Montserrat", sans-serif;
+    /* Tom cinza escuro para a cor do texto */
     color: #404040;
+    /* Habilita flexbox para centralizar o formulário na tela */
     display: flex;
+    /* Garante que o body ocupe 100% da altura da janela visível (viewport height) */
     height: 100vh;
-    /* viewport height*/
+    /* Cor de fundo reserva em marrom caso a imagem demore para carregar */
     background-color: brown;
+    /* Centraliza o formulário horizontalmente */
     justify-content: center;
+    /* Centraliza o formulário verticalmente */
     align-items: center;
+    /* Imagem de fundo temática da tela de login */
     background-image: url(imagem-fundo1.png);
+    /* Faz a imagem cobrir toda a área sem distorcer proporções */
     background-size: cover;
+    /* Posiciona a imagem de fundo levemente deslocada (10%) */
     background-position: 10%;
+    /* Preenchimento de segurança nas bordas */
     padding: 20px;
 }
 
-form{
-    /*flex child do body*/
+/* ==========================================================================
+   Cartão do Formulário (Form / Flex Child e Flex Container)
+   ========================================================================== */
+form {
+    /* Fundo branco limpo para o cartão */
     background-color: white;
+    /* Preenchimento interno espaçoso de 50px */
     padding: 50px;
-    border-radius: 30px; /*borda arredondada*/
-
-    /*flex container*/
-    display: flex;
-    flex-direction: column;
-    /*as informações acima forma com base no devtools no navegador, item display */
-
-    gap: 25px;
-}
-
-h1{
-    font-size: 24px;
-
-}
-
-button{
-    padding: 10px;
-    align-self: center;
-    width: 160px;
+    /* Cantos bem arredondados (30px) para visual moderno e suave */
     border-radius: 30px;
-    /* background-color: #3393c1; *se fosse apenas uma cor, como não é o caso adota-se as conf abaixo */
-    background-image: linear-gradient(#256a8a, #3393c1);
-    border: solid 1px #256a8a;
-    border-right-width: 4px;
-    border-bottom-width: 4px;
-    font-size: 16px;
-    color: white;
+    /* Habilita flexbox para organizar os campos internamente */
+    display: flex;
+    /* Alinha os filhos em coluna vertical (um abaixo do outro) */
+    flex-direction: column;
+    /* Espaçamento uniforme de 25px entre cada bloco de campo */
+    gap: 25px;
+    /* Sombra projetada elegante dando sensação de flutuação */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    /* Largura máxima para não esticar em monitores grandes */
+    max-width: 420px;
+    width: 100%;
+}
+
+/* Título H1 do formulário */
+h1 {
+    font-size: 24px;
     font-weight: 700;
+}
+
+/* Botão principal de login */
+button {
+    /* Preenchimento interno de 10px */
+    padding: 10px;
+    /* Centraliza o botão dentro da coluna flex do formulário */
+    align-self: center;
+    /* Largura fixa de 160px para formato de pílula */
+    width: 160px;
+    /* Cantos bem arredondados criando formato de pílula */
+    border-radius: 30px;
+    /* Degradê linear em dois tons de azul criando efeito tridimensional */
+    background-image: linear-gradient(#256a8a, #3393c1);
+    /* Borda sólida na cor do degradê */
+    border: solid 1px #256a8a;
+    /* Borda direita mais espessa para simular relevo/profundidade */
+    border-right-width: 4px;
+    /* Borda inferior mais espessa para simular botão 3D */
+    border-bottom-width: 4px;
+    /* Tamanho do texto */
+    font-size: 16px;
+    /* Texto na cor branca */
+    color: white;
+    /* Peso em negrito forte */
+    font-weight: 700;
+    /* Transforma as letras em maiúsculas */
     text-transform: uppercase;
+    /* Cursor em formato de mãozinha para clique */
+    cursor: pointer;
+    /* Transição suave ao interagir */
+    transition: filter 0.2s, transform 0.1s;
 }
 
-/*barra de digitação*/
+button:hover {
+    filter: brightness(1.1);
+}
+
+button:active {
+    transform: translateY(2px);
+    border-bottom-width: 2px;
+}
+
+/* Estilo geral dos campos de texto */
 input {
-    padding: 10px 20px; /*em cima e em baixo*/
+    /* Preenchimento interno vertical de 10px e horizontal de 20px */
+    padding: 10px 20px;
+    /* Cantos arredondados de 10px */
     border-radius: 10px;
+    /* Remove a borda padrão do navegador */
     border: none;
+    /* Cor de fundo cinza bem clara */
     background-color: #f1f1f1;
+    outline: none;
 }
 
+/* Links */
 a {
+    /* Cor azul suave */
     color: #009dff;
+    text-decoration: none;
 }
 
-.barra-horizontal{
+a:hover {
+    text-decoration: underline;
+}
+
+/* Barra decorativa verde abaixo do título */
+.barra-horizontal {
+    /* Cor de fundo verde escuro */
     background-color: #032b02;
+    /* Altura da linha de 5px */
     height: 5px;
+    /* Largura da linha acompanhando o tamanho do título */
     width: 210px;
+    border-radius: 3px;
 }
 
-.campo-input{
-    /*flex container*/
+/* Grupo de entrada vertical (Label + Input) */
+.campo-input {
     display: flex;
     flex-direction: column;
-    gap: 5px;
-}
-    /*flex container*/
-.lembrar-me  {
-    display: flex;
+    /* Espaço de 5px entre o rótulo e o campo de digitação */
     gap: 5px;
 }
 
+/* Linha com checkbox e texto 'Lembrar-me' */
+.lembrar-me {
+    display: flex;
+    /* Alinha verticalmente ao centro */
+    align-items: center;
+    /* Espaçamento de 8px */
+    gap: 8px;
+    font-size: 14px;
+}
+
+/* Bloco do título e barra horizontal */
 .titulo {
     display: flex;
     flex-direction: column;
     gap: 5px;
 }
 
+/* Parágrafo do link de recuperação de senha */
 .esqueceu-senha {
+    /* Centraliza o texto */
     text-align: center;
+    font-size: 14px;
 }
 
-/* Caixa que envolve input + botão */
+/* ==========================================================================
+   Campo de Senha com Botão Integrado de Mostrar/Esconder
+   ========================================================================= */
 .campo-senha {
-  display: flex;           /* coloca input e botão lado a lado */
-  align-items: center;     /* alinha verticalmente */
-  background-color: #f1f1f1;
-  border-radius: 10px;
-  overflow: hidden;        /* botão respeita o border-radius */
+    /* Disposição flexível colocando o input e o botão do olho lado a lado */
+    display: flex;
+    /* Alinha verticalmente ao centro */
+    align-items: center;
+    /* Fundo cinza compartilhado entre o input e o botão */
+    background-color: #f1f1f1;
+    /* Cantos arredondados de 10px na borda externa */
+    border-radius: 10px;
+    /* Impede que o botão vaze para fora dos cantos arredondados */
+    overflow: hidden;
 }
 
-/* O input ocupa todo o espaço disponível */
+/* O campo de senha ocupa todo o espaço horizontal disponível */
 .campo-senha input {
-  flex: 1;                 /* cresce para preencher */
-  background: transparent; /* herda o fundo da .campo-senha */
-  border: none;
-  padding: 10px 20px;
-  border-radius: 0;        /* quem arredonda é o pai */
+    /* Faz o input expandir preenchendo o espaço livre */
+    flex: 1;
+    /* Fundo transparente herdando o cinza da caixa externa */
+    background: transparent;
+    /* Sem borda */
+    border: none;
+    padding: 10px 20px;
+    /* Zera arredondamento para não conflitar com o contêiner */
+    border-radius: 0;
 }
 
-/* Botão do olho */
+/* Botão com o ícone do olho */
 .campo-senha button {
-  background: transparent;
-  border: none;
-  padding: 10px 14px;
-  cursor: pointer;
-  font-size: 16px;
-  color: #888;
-  border-radius: 0;        /* sem arredondamento próprio */
-  width: auto;             /* sobrescreve o width: 160px do seu button geral */
-  align-self: auto;
+    /* Fundo transparente */
+    background: transparent;
+    /* Sem borda */
+    border: none;
+    /* Preenchimento para área de clique */
+    padding: 10px 14px;
+    cursor: pointer;
+    font-size: 16px;
+    color: #888;
+    /* Remove o arredondamento herdado do seletor button global */
+    border-radius: 0;
+    /* Sobrescreve a largura fixa de 160px do button geral */
+    width: auto;
+    /* Alinhamento padrão */
+    align-self: auto;
+    box-shadow: none;
+    border-width: 0;
 }

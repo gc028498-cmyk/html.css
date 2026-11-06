@@ -1,0 +1,271 @@
+/* ==========================================================================
+   Reset e Configurações Globais
+   ========================================================================== */
+* {
+  /* Define Montserrat como a tipografia base de todo o aplicativo */
+  font-family: "Montserrat", sans-serif;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  color: #333;
+}
+
+/* Garante ocupação de 100% da altura da viewport */
+html,
+body {
+  height: auto;
+  min-height: 100vh;
+}
+
+/* Fundo com degradê gradiente vibrante de magenta a azul ciano */
+html {
+  background: linear-gradient(180deg, rgba(234, 2, 255, 1) 0%, #0097ff 100%);
+}
+
+/* Remove a linha de contorno azul padrão ao focar em inputs */
+input:focus {
+  outline: none;
+}
+
+/* ==========================================================================
+   Contêiner Principal do Registro (Card Dividido)
+   ========================================================================== */
+#register-container {
+  /* Largura máxima do cartão central */
+  max-width: 900px;
+  /* Altura mínima de 80% da viewport */
+  min-height: 80vh;
+  /* Margem vertical de 2rem e centralizado na horizontal */
+  margin: 2rem auto;
+  /* Layout flexível dividindo banner e formulário */
+  display: flex;
+  /* Sombras projetadas conferindo relevo ao card */
+  box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px,
+    rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Coluna esquerda com imagem de fundo do banner */
+#register-banner {
+  background: url("../img/bg-form.jpg");
+  background-size: cover;
+  background-position: center;
+  background-blend-mode: saturation;
+  width: 50%;
+}
+
+/* Camada semi-transparente azul/roxa sobre a imagem */
+#banner-layer {
+  background-color: rgba(25, 11, 122, 0.7);
+  height: 100%;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Título de impacto do banner */
+#register-banner h1 {
+  font-size: 3.5rem;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  color: #fff;
+}
+
+/* Coluna direita contendo o formulário de cadastro */
+#register-form {
+  background-color: #fdfdfd;
+  padding: 2rem;
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Título do formulário */
+#register-form h2 {
+  text-align: center;
+  margin-bottom: 0.5rem;
+  font-size: 2rem;
+}
+
+/* Subtítulo orientativo */
+#register-form p {
+  text-align: center;
+  margin-bottom: 1.2rem;
+  color: #888;
+  font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   Controles do Formulário (Labels e Inputs)
+   ========================================================================== */
+.form-control {
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-control label {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+/* Inputs de texto com linha inferior sutil */
+.form-control input {
+  border: none;
+  border-bottom: 1px solid #aaa;
+  padding: 0.5rem 0;
+  transition: border-color 0.3s;
+}
+
+.form-control input:focus {
+  border-bottom-color: #0097ff;
+}
+
+/* Texto clicável com link para abrir as opções de gerador de senha */
+#open-generate-password {
+  font-weight: bold;
+  color: #0097ff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#open-generate-password:hover {
+  color: #0066b2;
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Área de Exibição da Senha Gerada
+   ========================================================================== */
+#register-form #generated-password {
+  border: 1px solid #0097ff;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 1.2rem;
+  padding: 0.8rem;
+  color: #333;
+  text-align: center;
+  margin-bottom: 1rem;
+  display: none;
+  background-color: #f0f8ff;
+}
+
+#register-form #generated-password p {
+  color: #43a047;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+#register-form #generated-password h4 {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 1.3rem;
+  letter-spacing: 2px;
+  color: #1e293b;
+}
+
+/* ==========================================================================
+   Botões de Ação (Cadastrar, Criar Senha e Copiar)
+   ========================================================================== */
+#register-form input[type="submit"],
+#generate-options button,
+#copy-password {
+  background-color: #81d340;
+  color: #fff;
+  opacity: 0.9;
+  border: none;
+  border-radius: 2rem;
+  padding: 0.8rem 1.4rem;
+  max-width: 150px;
+  cursor: pointer;
+  align-self: flex-end;
+  transition: 0.3s;
+  font-weight: bold;
+}
+
+#register-form input[type="submit"]:hover,
+#generate-options button:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Caixa de Configuração das Opções da Senha
+   ========================================================================== */
+#generate-options {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background-color: #fafafa;
+}
+
+#generate-options .form-control {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.6rem;
+}
+
+#generate-options label {
+  font-size: 0.85rem;
+}
+
+#generate-options input[type="text"] {
+  max-width: 45px;
+  text-align: center;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 3px;
+}
+
+#generate-options button {
+  background-color: #0097ff;
+  display: block;
+  margin: 1rem auto 0;
+  align-self: center;
+}
+
+/* Botão de cópia da senha */
+#copy-password {
+  margin: 0.8rem auto 0;
+  background-color: transparent;
+  color: #43a047;
+  border: 2px solid #43a047;
+  padding: 0.4rem 1rem;
+  display: block;
+  align-self: center;
+}
+
+#copy-password:hover {
+  background-color: #43a047;
+  color: #fff;
+}
+
+/* Classe utilitária para ocultar elementos */
+.hide {
+  display: none !important;
+}
+
+/* Responsividade móvel */
+@media (max-width: 768px) {
+  #register-container {
+    flex-direction: column;
+    margin: 1rem;
+  }
+
+  #register-banner,
+  #register-form {
+    width: 100%;
+  }
+
+  #register-banner {
+    min-height: 200px;
+  }
+
+  #register-banner h1 {
+    font-size: 2.2rem;
+  }
+}

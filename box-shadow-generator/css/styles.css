@@ -1,0 +1,255 @@
+/* ==========================================================================
+   Reset Global e Configurações Base
+   ========================================================================== */
+* {
+  /* Define a família tipográfica legível Verdana como padrão */
+  font-family: "Verdana", Geneva, Tahoma, sans-serif;
+  /* Zera margens externas padrão de todos os elementos */
+  margin: 0;
+  /* Zera preenchimentos internos padrão */
+  padding: 0;
+  /* Inclui padding e bordas no cálculo da largura/altura total */
+  box-sizing: border-box;
+}
+
+/* Títulos H2 de seções */
+h2 {
+  /* Espaçamento inferior de 1.6rem para distanciar do conteúdo subsequente */
+  margin-bottom: 1.6rem;
+  /* Centraliza horizontalmente o texto do título */
+  text-align: center;
+  /* Tom de cinza escuro elegante */
+  color: #333;
+}
+
+/* ==========================================================================
+   Contêiner Principal (Layout em Duas Colunas)
+   ========================================================================== */
+#box-shadow-generator {
+  /* Layout flexível colocando controles e preview lado a lado */
+  display: flex;
+  /* Limita a largura máxima do contêiner a 1000px */
+  max-width: 1000px;
+  /* Centraliza horizontalmente o gerador na tela */
+  margin: 2rem auto;
+}
+
+/* Colunas de controles e pré-visualização */
+#controls-container,
+#preview {
+  /* Distribui o espaço igualmente entre as duas colunas (50% cada) */
+  flex: 1;
+  /* Preenchimento interno confortável de 2rem */
+  padding: 2rem;
+}
+
+/* ==========================================================================
+   Controles do Formulário (Sliders e Entradas de Referência)
+   ========================================================================== */
+.form-control {
+  /* Disposição flexível para colocar o controle e a caixa numérica lado a lado */
+  display: flex;
+  /* Espaçamento inferior interno */
+  padding-bottom: 1.2rem;
+  /* Margem inferior externa separando cada controle */
+  margin-bottom: 1.2rem;
+  /* Linha tracejada suave delimitando cada linha de configuração */
+  border-bottom: 1px dashed #ccc;
+}
+
+/* Rótulos dos campos de controle */
+.form-control label {
+  /* Deixa o texto em negrito para facilitar identificação */
+  font-weight: bold;
+  /* Margem inferior para afastar do slider */
+  margin-bottom: 1rem;
+  /* Tom cinza intermediário */
+  color: #555;
+}
+
+/* Contêiner vertical do slider com seu respectivo rótulo */
+.range-input {
+  /* Organiza label acima e input range abaixo */
+  display: flex;
+  flex-direction: column;
+  /* Ocupa todo o espaço horizontal restante */
+  flex: 1;
+}
+
+/* Customização visual do controle deslizante (input type range) */
+.range-input input[type="range"] {
+  /* Remove a estilização padrão do navegador WebKit/Chrome */
+  -webkit-appearance: none;
+  /* Largura total da coluna */
+  width: 100%;
+  /* Altura da barra de rolagem */
+  height: 24px;
+  /* Cor cinza suave da trilha do slider */
+  background: #d3d3d3;
+  /* Remove contorno ao focar */
+  outline: none;
+  /* Bordas levemente arredondadas */
+  border-radius: 4px;
+}
+
+/* Customização do botão indicador (thumb) do slider no Chrome/Safari/Edge */
+.range-input input[type="range"]::-webkit-slider-thumb {
+  /* Remove aparência nativa */
+  -webkit-appearance: none;
+  appearance: none;
+  /* Largura do pino do slider */
+  width: 25px;
+  /* Altura do pino do slider */
+  height: 25px;
+  /* Cor amarela de destaque para o ponteiro */
+  background: #e9d60a;
+  /* Altera o cursor para mãozinha indicando que pode ser arrastado */
+  cursor: pointer;
+  /* Formato circular para o indicador */
+  border-radius: 50%;
+  /* Borda sutil para acabamento */
+  border: 1px solid #c4b407;
+}
+
+/* Contêiner de entrada de valor de referência textual (ex: 5 px) */
+.reference-input {
+  /* Layout flexível para alinhar input e texto de unidade 'px' */
+  display: flex;
+  /* Alinha verticalmente ao centro */
+  align-items: center;
+}
+
+/* Texto indicativo da unidade de medida (px) */
+.reference-input p {
+  /* Pequeno espaçamento à esquerda do texto */
+  margin-left: 4px;
+  color: #666;
+}
+
+/* Campo de texto que exibe o valor numérico do controle */
+.form-control input[type="text"] {
+  /* Altura do campo de texto */
+  height: 30px;
+  /* Largura compacta do campo */
+  width: 45px;
+  /* Espaço à esquerda para separar do slider */
+  margin-left: 1rem;
+  /* Centraliza o número digitado dentro da caixinha */
+  text-align: center;
+  /* Borda cinza suave */
+  border: 1px solid #ccc;
+  /* Cantos arredondados */
+  border-radius: 4px;
+}
+
+/* Campo de valor de cor precisa de mais largura para acomodar o código hexadecimal (#000000) */
+#color-value {
+  min-width: 100px;
+}
+
+/* Checkbox para alternar sombra interna (inset) */
+#inset {
+  /* Alinha o checkbox ao início */
+  align-self: start;
+  /* Dimensão ampliada para facilitar o clique */
+  height: 20px;
+  width: 20px;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Caixa de Pré-Visualização (Preview Box)
+   ========================================================================== */
+#box {
+  /* Largura ocupando 100% da coluna de preview */
+  width: 100%;
+  /* Altura da caixa de teste */
+  height: 300px;
+  /* Cor amarela contrastante para visualizar as sombras em volta */
+  background-color: #e9d60a;
+  /* Cantos levemente arredondados */
+  border-radius: 8px;
+  /* Transição suave ao alterar sombra */
+  transition: box-shadow 0.15s ease-out;
+}
+
+/* ==========================================================================
+   Área de Geração e Cópia do Código CSS
+   ========================================================================== */
+#generated-rule {
+  /* Centraliza os títulos e instruções */
+  text-align: center;
+  /* Margem inferior de espaçamento */
+  margin-bottom: 2rem;
+  /* Preenchimento horizontal */
+  padding: 0 2rem;
+}
+
+#generated-rule p {
+  /* Margem inferior entre as linhas de regras */
+  margin-bottom: 0.5rem;
+}
+
+/* Caixa com fundo cinza onde o código CSS gerado é exibido */
+#rules-area {
+  /* Fundo cinza para aspecto de bloco de código */
+  background-color: #d3d3d3;
+  /* Limite de largura para não esticar excessivamente */
+  max-width: 900px;
+  /* Centraliza horizontalmente */
+  margin: 0 auto;
+  /* Borda amarela temática em destaque */
+  border: 2px solid #e9d60a;
+  /* Espaçamento interno */
+  padding: 1rem;
+  /* Cursor de ponteiro indicando que o quadro é clicável para copiar */
+  cursor: pointer;
+  /* Animação suave no hover */
+  transition: 0.4s;
+  /* Cantos arredondados */
+  border-radius: 6px;
+  /* Tipografia monoespaçada para código */
+  font-family: 'Courier New', Courier, monospace;
+}
+
+/* Efeito ao passar o mouse sobre a caixa de código */
+#rules-area:hover {
+  /* Clareia suavemente a cor de fundo */
+  background-color: #dfdfdf;
+}
+
+/* Texto instrutivo abaixo da área de regras */
+#copy-instructions {
+  /* Margem superior para distanciar do quadro */
+  margin-top: 1rem;
+  /* Fonte em itálico */
+  font-style: italic;
+  /* Tom cinza suave */
+  color: #666;
+}
+
+/* ==========================================================================
+   Responsividade (Telas de até 425px)
+   ========================================================================== */
+@media (max-width: 425px) {
+  #controls-container,
+  #preview {
+    padding: 1rem;
+  }
+
+  /* Converte as colunas lado a lado para exibição empilhada verticalmente */
+  #box-shadow-generator {
+    flex-direction: column;
+  }
+
+  /* Reduz a caixa de pré-visualização em dispositivos móveis */
+  #box {
+    width: 80%;
+    height: 200px;
+    margin: 0 auto;
+  }
+
+  #generated-rule {
+    margin-top: 1.5rem;
+  }
+}

@@ -1,89 +1,148 @@
-/*tema claro/ escuro*/
-:root{
+/* ==========================================================================
+   Variáveis CSS para Sistema de Temas (Claro / Escuro)
+   ========================================================================== */
+:root {
+    /* Cor de fundo padrão (modo claro) */
     --bg: #fff;
+    /* Cor do texto principal */
     --texto: #111;
+    /* Cor de bordas suaves */
     --borda: #e5e7eb;
+    /* Fundo dos cartões e contêineres */
     --caixa: #f8fafc;
+    /* Cor de destaque das ações (azul) */
     --acao: #2563eb;
-
 }
 
+/* Sobrescrita de variáveis quando o atributo [data-tema="escuro"] está ativo no :root / html */
 [data-tema="escuro"] {
+    /* Fundo escuro azul-marinho */
     --bg: #0b1220;
+    /* Texto claro de boa legibilidade */
     --texto: #e5e7eb;
+    /* Borda escura suave */
     --borda: #1f2937;
+    /* Fundo dos cartões no modo escuro */
     --caixa: #111827;
+    /* Azul celeste brilhante para ação */
     --acao: #38bdf8;
 }
 
-
-/*Estilos padrão*/
-*{
+/* ==========================================================================
+   Reset e Estilos Base
+   ========================================================================== */
+* {
+    /* Faz o padding e a borda ficarem inclusos na largura e altura totais */
     box-sizing: border-box;
 }
 
-html, body{
+/* Garante altura integral da página */
+html, body {
     height: 100%;
 }
 
-body{
+/* Corpo da página */
+body {
+    /* Zera margens externas padrão */
     margin: 0;
-    font-family: Arial;
+    /* Fonte limpa Arial */
+    font-family: Arial, sans-serif;
+    /* Ocupa pelo menos 100% da altura da viewport */
     min-height: 100vh;
+    /* Layout flexível em coluna empilhando header, main e footer */
     display: flex;
     flex-direction: column;
+    /* Fundo dinâmico conforme a variável --bg */
     background-color: var(--bg);
+    /* Cor do texto dinâmica conforme a variável --texto */
     color: var(--texto);
-
+    /* Transição suave ao alternar o tema */
+    transition: background-color 0.3s, color 0.3s;
 }
 
-.topo{
+/* ==========================================================================
+   Barra Superior (Header / Topo)
+   ========================================================================== */
+.topo {
+    /* Linha divisória inferior */
     border-bottom: 1px solid var(--borda);
 }
 
-.topo .container{
+.topo .container {
+    /* Disposição flexível horizontal */
     display: flex;
+    /* Alinha verticalmente ao centro */
     align-items: center;
+    /* Distribui logo e botão com espaçamento equilibrado */
     justify-content: space-around;
+    /* Espaçamento interno */
     padding: .75rem 1rem;
 }
 
+/* ==========================================================================
+   Cartão Central de Inscrição (Caixa)
+   ========================================================================== */
 .caixa {
+    /* Borda adaptável ao tema */
     border: 1px solid var(--borda);
+    /* Fundo do cartão */
     background-color: var(--caixa);
+    /* Cantos arredondados */
     border-radius: .5rem;
-    padding: 2rem 1rem;
-    max-width: 80%;
-    margin: 1.5rem auto;
+    /* Preenchimento interno confortável */
+    padding: 2rem 1.5rem;
+    /* Limite máximo de largura */
+    max-width: 500px;
+    /* Centraliza na tela */
+    margin: 3rem auto;
+    /* Sombra suave */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
-h1{
+h1 {
+    /* Margem inferior do título */
     margin-bottom: .5rem;
-    font-size: 1.6rem;
+    font-size: 1.8rem;
 }
 
 p {
+    /* Margens verticais */
     margin: 1rem 0;
+    color: var(--texto);
+    opacity: 0.9;
 }
 
+/* Formulário de captura */
 form {
+    /* Layout em grid com espaçamento uniforme entre os campos */
     display: grid;
-    gap: .5rem;
+    gap: .75rem;
 }
 
-label{
+label {
+    /* Rótulo em negrito */
     font-weight: 600;
+    font-size: 0.9rem;
 }
 
-input{
+/* Campos de entrada de texto e e-mail */
+input {
     padding: .7rem .9rem;
     border: 1px solid var(--borda);
     border-radius: .5rem;
     background-color: var(--bg);
     color: var(--texto);
+    outline: none;
+    transition: border-color 0.2s;
 }
 
+input:focus {
+    border-color: var(--acao);
+}
 
+/* ==========================================================================
+   Botões
+   ========================================================================== */
 .btn {
     padding: .6rem .9rem;
     border: 1px solid var(--borda);
@@ -92,14 +151,26 @@ input{
     border-radius: .5rem;
     cursor: pointer;
     max-width: 200px;
+    font-weight: 500;
+    transition: 0.2s;
 }
 
+.btn:hover {
+    opacity: 0.9;
+}
+
+/* Botão de ação primária (Enviar / Quero receber) */
 .btn.primario {
     margin-top: 1rem;
     background-color: var(--acao);
     color: #fff;
+    border: none;
+    font-weight: bold;
 }
 
+/* ==========================================================================
+   Rodapé (Footer)
+   ========================================================================== */
 .rodape {
     border-top: 1px solid var(--borda);
     height: 65px;
@@ -107,5 +178,6 @@ input{
     align-items: center;
     justify-content: center;
     color: #6b7280;
+    /* margin-top: auto empurra o rodapé para o fim da página mesmo com pouco conteúdo */
     margin-top: auto;
 }

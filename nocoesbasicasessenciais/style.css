@@ -1,27 +1,180 @@
+/* ==========================================================================
+   Reset e Estilos Gerais da Página
+   ========================================================================== */
+* {
+    /* Zera margens externas padrão */
+    margin: 0;
+    /* Zera preenchimentos internos padrão */
+    padding: 0;
+    /* Inclui borda e padding no cálculo do tamanho total */
+    box-sizing: border-box;
+    /* Fonte legível padrão */
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Estilização do corpo (body) da página */
 body {
-    padding: 50;
-    margin: 40;
+    /* Espaçamento interno de segurança nas bordas */
+    padding: 20px;
+    /* Fundo cinza bem suave */
+    background-color: #f7f9fa;
+    /* Altura mínima de 100% da viewport */
+    min-height: 100vh;
 }
 
+/* ==========================================================================
+   Barra de Navegação Superior (Nav)
+   ========================================================================== */
 nav {
+    /* Layout flexível horizontal */
     display: flex;
+    /* Alinha itens verticalmente ao centro */
     align-items: center;
+    /* Distribui logotipo à esquerda e menu à direita */
     justify-content: space-between;
+    /* Preenchimento vertical de 15px e horizontal de 30px */
     padding: 15px 30px;
+    /* Sombra sutil projetada na base da barra */
     box-shadow: 0 0 5px rgba(0, 0, 0, 0.459);
-    position: sticky
+    /* Mantém a barra fixada no topo durante a rolagem */
+    position: sticky;
+    top: 0;
+    /* Fundo branco limpo */
+    background-color: #ffffff;
+    border-radius: 8px;
+    z-index: 100;
 }
 
+/* Logotipo */
+nav .logo,
+nav img {
+    height: 45px;
+    width: auto;
+}
+
+/* Lista não ordenada de links do menu */
 ul {
+    /* Alinha os itens da lista lado a lado */
     display: flex;
+    /* Remove os marcadores de bolinhas padrão */
     list-style: none;
+    /* Espaçamento de 20px entre cada link */
     gap: 20px;
 }
 
+/* Links de navegação */
 a {
+    /* Tom azul marinho escuro corporativo */
     color: #112e61;
+    /* Remove o sublinhado padrão dos links */
     text-decoration: none;
+    /* Transforma os textos em letras maiúsculas */
     text-transform: uppercase;
+    /* Texto em negrito destacado */
     font-weight: bold;
+    font-size: 14px;
+    transition: color 0.3s;
 }
 
+a:hover {
+    color: #2970e6;
+}
+
+/* Mensagem de boas-vindas / subtítulo explicativo */
+h5 {
+    text-align: center;
+    margin: 25px 0;
+    font-size: 1.1rem;
+    color: #4b5563;
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   Catálogo e Cartões de Produtos Farmacêuticos
+   ========================================================================== */
+.catalogo-remedios {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Cartão individual de medicamento */
+.card-produto {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+    width: 300px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-produto:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* Imagem da embalagem do medicamento */
+.card-produto__img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    background-color: #f9fafb;
+    padding: 15px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+/* Contêiner de texto e ações dentro do cartão */
+.card-produto__info {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+/* Categoria em formato de pílula/badge */
+.card-produto__categoria {
+    font-size: 11px;
+    text-transform: uppercase;
+    color: #2563eb;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+/* Nome comercial do remédio */
+.card-produto__nome {
+    font-size: 1.3rem;
+    color: #111827;
+    margin-bottom: 8px;
+}
+
+/* Descrição e indicação médica */
+.card-produto__desc {
+    font-size: 13px;
+    color: #6b7280;
+    line-height: 1.5;
+    margin-bottom: 16px;
+    flex: 1;
+}
+
+/* Botão de chamada para ação (Ver Bula) */
+.card-produto__btn {
+    display: block;
+    text-align: center;
+    background-color: #112e61;
+    color: #ffffff;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    transition: background-color 0.2s;
+}
+
+.card-produto__btn:hover {
+    background-color: #1d4ed8;
+    color: #ffffff;
+}

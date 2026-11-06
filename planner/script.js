@@ -109,7 +109,9 @@ const chatbotSettings = document.getElementById('chatbot-settings');
 const ollamaUrlInput = document.getElementById('ollama-url-input');
 const ollamaModelInput = document.getElementById('ollama-model-input');
 const ollamaSettingsSave = document.getElementById('ollama-settings-save');
+const ollamaSettingsTest = document.getElementById('ollama-settings-test');
 const ollamaSettingsReset = document.getElementById('ollama-settings-reset');
+const ollamaTestResult = document.getElementById('ollama-test-result');
 const chatbotModelBadge = document.getElementById('chatbot-model-badge');
 const chatbotQuickChips = document.getElementById('chatbot-quick-chips');
 
@@ -894,10 +896,29 @@ function initChatbot() {
     });
   }
 
-  // Atualiza badge com o modelo atual
+  // Atualiza badge com o modelo atual e checa status em segundo plano
   if (chatbotModelBadge) {
     chatbotModelBadge.textContent = getOllamaModel();
   }
+  checkOllamaHealthSilently();
+}
+
+async function checkOllamaHealthSilently() {
+  try {
+    const url = getOllamaUrl();
+    const base = url.replace(/\/api\/chat\/?$/, '');
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 2000);
+    const res = await fetch(`${base}/api/tags`, { signal: controller.signal });
+    clearTimeout(timeoutId);
+    if (res.ok) {
+      setChatbotStatus(true, getOllamaModel());
+      return;
+    }
+  } catch (e) {
+    // Servidor offline ou inacessível no momento
+  }
+  setChatbotStatus(false);
 }
 
 function initChatbotSettings() {
@@ -951,9 +972,57 @@ function initChatbotSettings() {
       if (ollamaUrlInput) ollamaUrlInput.value = DEFAULT_OLLAMA_API_URL;
       if (ollamaModelInput) ollamaModelInput.value = DEFAULT_OLLAMA_MODEL;
       if (chatbotModelBadge) chatbotModelBadge.textContent = DEFAULT_OLLAMA_MODEL;
+      if (ollamaTestResult) ollamaTestResult.style.display = 'none';
 
       showToast('Configurações do Ollama restauradas para o padrão!', 'info');
     });
+  }
+
+  // Testador de Conexão com o Ollama
+  if (ollamaSettingsTest) {
+    ollamaSettingsTest.addEventListener('click', async () => {
+      const url = ollamaUrlInput?.value.trim() || DEFAULT_OLLAMA_API_URL;
+      if (!ollamaTestResult) return;
+
+      ollamaTestResult.style.display = 'block';
+      ollamaTestResult.className = 'chatbot-settings__test-result';
+      ollamaTestResult.textContent = '⏳ Testando conexão com o servidor Ollama...';
+
+      try {
+        const base = url.replace(/\/api\/chat\/?$/, '');
+        const tagsUrl = `${base}/api/tags`;
+
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 4500);
+
+        const res = await fetch(tagsUrl, { signal: controller.signal });
+        clearTimeout(timeoutId);
+
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        const data = await res.json();
+        const modelNames = data.models?.map(m => m.name).join(', ') || 'Nenhum modelo baixado ainda';
+
+        ollamaTestResult.className = 'chatbot-settings__test-result chatbot-settings__test-result--success';
+        ollamaTestResult.innerHTML = `<strong>✅ Conectado com sucesso!</strong><br>Servidor online em: <code>${base}</code><br>Modelos disponíveis: <strong>${escapeHtml(modelNames)}</strong>`;
+        setChatbotStatus(true, getOllamaModel());
+      } catch (err) {
+        ollamaTestResult.className = 'chatbot-settings__test-result chatbot-settings__test-result--error';
+        ollamaTestResult.innerHTML = `<strong>❌ Não foi possível conectar ao Ollama.</strong><br>O endereço <code>${escapeHtml(url)}</code> não respondeu.<br><br>💡 <em>Dicas:</em><br>1. Se o Ollama estiver rodando neste PC, use: <code>http://localhost:11434/api/chat</code>.<br>2. Se estiver em outra máquina ou na faculdade, certifique-se de estar na mesma rede Wi-Fi e que o Ollama foi iniciado com <code>OLLAMA_ORIGINS="*"</code>.<br>3. Enquanto estiver offline, o <strong>Assistente Local Integrado</strong> continuará respondendo no chat normalmente!`;
+        setChatbotStatus(false);
+      }
+    });
+  }
+}
+
+function setChatbotStatus(isOnline, modelName) {
+  const dot = document.querySelector('.status-dot');
+  const modelBadge = document.getElementById('chatbot-model-badge');
+  if (dot) {
+    dot.className = `status-dot ${isOnline ? '' : 'status-dot--offline'}`;
+  }
+  if (modelBadge) {
+    modelBadge.textContent = isOnline ? (modelName || getOllamaModel()) : 'Modo Local (Ollama offline)';
   }
 }
 
@@ -1238,6 +1307,152 @@ async function executeAIActions(rawContent) {
   return { displayContent, actionResult };
 }
 
+// ----------------------------------------------------------
+// Motor Local Inteligente de Contingência (Local Assistant Engine)
+// ----------------------------------------------------------
+async function processLocalAssistant(query) {
+  const q = query.toLowerCase().trim();
+  const hojeIso = paraISO(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+  const diasSemana = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
+  const diaSemana = diasSemana[hoje.getDay()];
+
+  // 1. Intenção: Criar / Agendar Tarefa
+  const createMatch = q.match(/(?:crie|criar|adicione|adicionar|agende|agendar|nova tarefa)\s+(?:uma\s+tarefa\s+)?(?:para\s+|de\s+)?(.+)/i);
+  if (createMatch) {
+    let rawText = createMatch[1];
+    let prioridade = 'media';
+    if (rawText.includes('alta') || rawText.includes('urgente')) prioridade = 'alta';
+    else if (rawText.includes('baixa')) prioridade = 'baixa';
+
+    let data = hojeIso;
+    if (rawText.includes('amanhã') || rawText.includes('amanha')) {
+      const amanha = new Date(hoje);
+      amanha.setDate(amanha.getDate() + 1);
+      data = paraISO(amanha.getFullYear(), amanha.getMonth(), amanha.getDate());
+    } else {
+      const dateMatch = rawText.match(/(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?/);
+      if (dateMatch) {
+        const dia = String(dateMatch[1]).padStart(2, '0');
+        const mes = String(dateMatch[2]).padStart(2, '0');
+        const ano = dateMatch[3] ? (dateMatch[3].length === 2 ? '20' + dateMatch[3] : dateMatch[3]) : hoje.getFullYear();
+        data = `${ano}-${mes}-${dia}`;
+      }
+    }
+
+    let titulo = rawText
+      .replace(/\b(com prioridade|prioridade|alta|media|média|baixa|urgente)\b/gi, '')
+      .replace(/\b(para o dia|no dia|para|em|dia|amanhã|amanha|hoje)\b/gi, '')
+      .replace(/\d{1,2}\/\d{1,2}(?:\/\d{2,4})?/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    if (!titulo) titulo = 'Nova Tarefa';
+    titulo = titulo.charAt(0).toUpperCase() + titulo.slice(1);
+
+    return {
+      action: 'create',
+      taskData: {
+        titulo: titulo,
+        data: data,
+        prioridade: prioridade,
+        descricao: 'Criada via Assistente Local',
+        concluida: false
+      },
+      reply: `Com certeza! Criei e adicionei a tarefa **"${titulo}"** para o dia **${formatDate(data)}** com prioridade **${prioridade.toUpperCase()}** no seu Livro de Tarefas.`
+    };
+  }
+
+  // 2. Intenção: Concluir / Finalizar Tarefa
+  const completeMatch = q.match(/(?:conclua|concluir|finalize|finalizar|marque como feita|completar)\s+(?:a\s+tarefa\s+)?(.+)/i);
+  if (completeMatch) {
+    const termo = completeMatch[1].trim();
+    const taskFound = tasks.find(t => !t.concluida && t.titulo.toLowerCase().includes(termo));
+    if (taskFound) {
+      return {
+        action: 'complete',
+        taskId: taskFound.id,
+        reply: `Pronto! A tarefa **"${taskFound.titulo}"** foi marcada como concluída! Excelente progresso! 🎉`
+      };
+    }
+  }
+
+  // 3. Intenção: Hoje / Resumo do Dia
+  if (q.includes('hoje') || q.includes('dia') || q.includes('resumo') || q.includes('o que tenho')) {
+    const tarefasHoje = tasks.filter(t => t.data === hojeIso);
+    if (tarefasHoje.length === 0) {
+      return {
+        reply: `Hoje é **${diaSemana}, ${formatDate(hojeIso)}** e você não possui nenhuma tarefa agendada para hoje! Aproveite o dia ou use o chat para agendar novas tarefas.`
+      };
+    }
+    const pendentes = tarefasHoje.filter(t => !t.concluida);
+    const concluidas = tarefasHoje.filter(t => t.concluida);
+    let reply = `Hoje é **${diaSemana}, ${formatDate(hojeIso)}**. Você tem **${tarefasHoje.length} tarefas** no total (${pendentes.length} pendentes e ${concluidas.length} concluídas):\n\n`;
+    tarefasHoje.forEach(t => {
+      const status = t.concluida ? '✅ Concluída' : '⏳ Pendente';
+      reply += `- **${t.titulo}** [${t.prioridade.toUpperCase()}] — ${status}\n`;
+    });
+    return { reply };
+  }
+
+  // 4. Intenção: Tarefas Urgentes / Alta Prioridade / Atrasadas
+  if (q.includes('urgente') || q.includes('atrasad') || q.includes('alta') || q.includes('crítica')) {
+    const atrasadas = tasks.filter(t => !t.concluida && t.data && t.data < hojeIso);
+    const alta = tasks.filter(t => !t.concluida && t.prioridade === 'alta');
+
+    if (atrasadas.length === 0 && alta.length === 0) {
+      return {
+        reply: `Ótima notícia! Você não tem tarefas atrasadas nem tarefas de alta prioridade pendentes no momento. Tudo em dia! 👏`
+      };
+    }
+
+    let reply = `Aqui estão suas atenções prioritárias:\n\n`;
+    if (atrasadas.length > 0) {
+      reply += `⚠️ **Tarefas Atrasadas (${atrasadas.length}):**\n`;
+      atrasadas.forEach(t => {
+        reply += `- **${t.titulo}** (era para ${formatDate(t.data)})\n`;
+      });
+      reply += `\n`;
+    }
+    if (alta.length > 0) {
+      reply += `⚡ **Alta Prioridade (${alta.length}):**\n`;
+      alta.forEach(t => {
+        reply += `- **${t.titulo}** (para ${formatDate(t.data)})\n`;
+      });
+    }
+    return { reply };
+  }
+
+  // 5. Intenção: Organizar / Plano de Ação
+  if (q.includes('organizar') || q.includes('plano') || q.includes('produtiv') || q.includes('ordem') || q.includes('sugest')) {
+    const pendentes = tasks.filter(t => !t.concluida);
+    if (pendentes.length === 0) {
+      return {
+        reply: `Parabéns! Todas as suas tarefas estão concluídas! Não há pendências para organizar no momento.`
+      };
+    }
+
+    const ordenadas = [...pendentes].sort((a, b) => {
+      const aAtrasada = (a.data && a.data < hojeIso) ? 1 : 0;
+      const bAtrasada = (b.data && b.data < hojeIso) ? 1 : 0;
+      if (bAtrasada !== aAtrasada) return bAtrasada - aAtrasada;
+      const pWeights = { alta: 3, media: 2, baixa: 1 };
+      return (pWeights[b.prioridade] || 0) - (pWeights[a.prioridade] || 0);
+    });
+
+    let reply = `Montei um plano prioritário para o seu dia:\n\n`;
+    ordenadas.slice(0, 5).forEach((t, idx) => {
+      reply += `${idx + 1}. **${t.titulo}** (${formatDate(t.data)} — ${t.prioridade.toUpperCase()})\n`;
+    });
+    reply += `\n*Dica: Execute um item por vez em blocos de foco de 25 minutos.*`;
+    return { reply };
+  }
+
+  // 6. Resposta padrão inteligente
+  return {
+    reply: `Entendido! Estou no modo de produtividade integrado. Você pode me pedir:\n- *"Quais tarefas eu tenho para hoje?"*\n- *"Quais são as tarefas urgentes?"*\n- *"Me dê um plano para organizar minhas pendências"*\n- *"Crie uma tarefa para [título] [data] com prioridade [alta/média/baixa]"*\n- *"Conclua a tarefa [nome]"*\n\nSe você tiver o Ollama rodando, você pode configurar e testar a URL da API no ícone de engrenagem ⚙️ acima.`
+  };
+}
+
 async function handleChatSubmit() {
   const query = chatbotInput.value.trim();
   if (!query) return;
@@ -1278,6 +1493,10 @@ async function handleChatSubmit() {
   const targetModel = getOllamaModel();
 
   try {
+    // Timeout de 5.5 segundos para não prender o usuário se o IP estiver inacessível
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 5500);
+
     const response = await fetch(targetUrl, {
       method: 'POST',
       headers: {
@@ -1287,8 +1506,11 @@ async function handleChatSubmit() {
         model: targetModel,
         messages: messagesPayload,
         stream: false
-      })
+      }),
+      signal: controller.signal
     });
+
+    clearTimeout(timeoutId);
 
     if (!response.ok) {
       throw new Error(`Erro na resposta do servidor Ollama (${response.status} ${response.statusText})`);
@@ -1310,21 +1532,39 @@ async function handleChatSubmit() {
       actionResult: actionResult,
       timestamp: Date.now()
     });
+    setChatbotStatus(true, targetModel);
     saveChatHistory();
     renderChatMessages();
 
   } catch (error) {
-    console.error('Erro ao conectar ao Ollama:', error);
+    console.warn('Ollama offline ou inacessível. Ativando Assistente Local Integrado:', error);
     document.getElementById('chat-typing')?.remove();
+    setChatbotStatus(false);
 
-    const errorMsg = {
+    // Contingência inteligente: Motor Local Integrado de Tarefas
+    const localRes = await processLocalAssistant(query);
+    let actionResult = null;
+
+    if (localRes.action === 'create' && localRes.taskData) {
+      const created = await addTaskDirectly(localRes.taskData);
+      actionResult = { type: 'created', task: created };
+    } else if (localRes.action === 'complete' && localRes.taskId) {
+      await toggleTask(localRes.taskId);
+      const found = tasks.find(t => t.id === localRes.taskId);
+      actionResult = { type: 'completed', task: found };
+    }
+
+    const replyText = `${localRes.reply}\n\n*(💡 Respondido pelo Assistente Local Integrado — Servidor Ollama em \`${targetUrl}\` offline)*`;
+
+    chatHistory.push({
       role: 'assistant',
-      content: `⚠️ **Não foi possível se comunicar com o Ollama.**\n\n- Endpoint configurado: \`${targetUrl}\`\n- Modelo: \`${targetModel}\`\n\n**O que verificar:**\n1. O serviço Ollama está rodando na máquina ou container?\n2. O Ollama está aceitando conexões de outras origens (variável \`OLLAMA_ORIGINS="*" \`)?\n3. O modelo \`${targetModel}\` foi baixado (\`ollama pull ${targetModel}\`)?\n\n*Dica: Você pode alterar a URL da API ou o Modelo a qualquer momento clicando no ícone de engrenagem ⚙️ no topo deste chat.*`,
+      content: replyText,
+      actionResult: actionResult,
       timestamp: Date.now()
-    };
-    chatHistory.push(errorMsg);
+    });
     saveChatHistory();
     renderChatMessages();
+    showToast('Ollama offline: usando Assistente Local Integrado', 'info', 2500);
   }
 }
 

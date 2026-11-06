@@ -1,130 +1,224 @@
+/* ==========================================================================
+   Reset e Estilos Gerais
+   ========================================================================== */
 * {
+    /* Remove margens externas padrão de todos os elementos */
     margin: 0;
+    /* Remove preenchimentos internos padrão */
     padding: 0;
+    /* Inclui borda e preenchimento no cálculo dimensional dos elementos */
     box-sizing: border-box;
-    font-family: Helvetica;
+    /* Tipografia clássica Helvetica / sans-serif adotada na interface do Instagram */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
+/* Fundo padrão cinza bem claro característico da versão web do Instagram */
 body {
     background-color: #fafafa;
 }
 
-/*Containers*/
+/* ==========================================================================
+   Contêineres Principais e Diagramação em Duas Colunas
+   ========================================================================== */
 #main-container {
+    /* Disposição flexível colocando banner e formulário lado a lado */
     display: flex;
+    /* Espaçamento superior afastando do topo da janela */
     margin-top: 30px;
+    /* Centraliza o conjunto na horizontal */
+    justify-content: center;
 }
 
+/* Ambas as colunas ocupam proporções equilibradas */
 #banner-container,
 #form-container {
     flex: 1 1 0;
-    width: 50%
+    width: 50%;
 }
 
+/* Coluna esquerda com a imagem ilustrativa dos smartphones */
 #banner-container {
+    /* Alinha a imagem à direita para aproximá-la do formulário */
     text-align: right;
 }
 
 #banner-container img {
+    /* Ocupa a largura total até o limite máximo */
     width: 100%;
+    /* Margem à direita para espaçamento antes do card de login */
     margin-right: 15px;
+    /* Margem superior de alinhamento vertical com o formulário */
     margin-top: 25px;
+    /* Limite máximo para manter proporção visual real dos celulares */
     max-width: 380px;
 }
 
+/* Coluna direita contendo o formulário de login */
 #form-container {
+    /* Centraliza os elementos filhos */
     text-align: center;
 }
 
-/*Login form*/
+/* ==========================================================================
+   Caixa Branca de Login (Form Box)
+   ========================================================================== */
 #form-box {
+    /* Fundo branco limpo contrastando com o fundo cinza claro */
     background-color: #fff;
+    /* Borda sutil cinza padrão Instagram */
     border: 1px solid #dbdbdb;
+    /* Largura fixa oficial de 350px */
     width: 350px;
+    /* Margem superior */
     margin-top: 30px;
+    /* Preenchimento inferior para respiro dos links */
+    padding-bottom: 10px;
 }
 
+/* Logotipo do Instagram */
 #logo-insta {
+    /* Dimensões originais da marca */
     width: 175px;
     height: 51px;
+    /* Centralizado com margem superior de 30px e inferior de 12px */
     margin: 30px auto 12px;
+    display: block;
 }
 
+/* Contêiner do formulário */
 #login-form {
     margin-top: 20px;
 }
 
+/* Campos de entrada de texto e senha */
 #login-form input {
+    /* Exibição em bloco para que fiquem empilhados verticalmente */
     display: block;
+    /* Tamanho de fonte reduzido típico da interface */
     font-size: 12px;
+    /* Preenchimento interno confortável para digitação */
     padding: 12px 9px;
+    /* Fundo sutilmente acinzentado */
     background-color: #fafafa;
+    /* Borda fina cinza */
     border: 1px solid #dbdbdb;
+    /* Cantos levemente arredondados */
     border-radius: 3px;
+    /* Largura calculada dos campos dentro do box de 350px */
     width: 268px;
+    /* Centraliza os campos horizontalmente */
     margin: 5px auto;
+    outline: none;
 }
 
+#login-form input:focus {
+    /* Borda sutilmente mais escura ao focar */
+    border-color: #a8a8a8;
+}
+
+/* Botão de envio (Entrar) */
 #login-form input[type="submit"] {
-    background-color: #b2dffc;
+    /* Tom azul claro indicando botão inicial desabilitado/neutro */
+    background-color: #0095f6;
+    /* Texto na cor branca */
     color: #fff;
+    /* Margem superior para distanciar dos inputs */
     margin-top: 15px;
-    border-radius: 5px;
-    height: 30px;
-    font-size: 13px;
+    /* Bordas arredondadas */
+    border-radius: 4px;
+    /* Altura padronizada */
+    height: 32px;
+    /* Tamanho da fonte do botão */
+    font-size: 14px;
+    /* Zera padding */
     padding: 0;
+    /* Texto em negrito */
     font-weight: bold;
+    /* Cursor de mãozinha para clique */
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.2s;
 }
 
-/*Separador*/
+#login-form input[type="submit"]:hover {
+    background-color: #1877f2;
+}
+
+/* ==========================================================================
+   Separador com Linha e Texto 'OU'
+   ========================================================================== */
 .separator {
+    /* Posicionamento relativo para servir de âncora ao span absoluto */
     position: relative;
 }
 
+/* Linha horizontal divisória */
 .line {
+    /* Linha cinza clara de 1px */
     border-top: 1px solid #dbdbdb;
+    /* Largura alinhada com os campos de entrada */
     width: 268px;
+    /* Margens superior de 25px e inferior de 35px */
     margin: 25px auto 35px;
 }
 
+/* Texto 'OU' sobreposto ao meio da linha */
 .separator span {
+    /* Posicionamento absoluto centralizado sobre a linha */
     position: absolute;
+    /* Transforma o texto em caixa alta (maiúsculas) */
     text-transform: uppercase;
-    color: #bbb;
+    /* Tom cinza suave */
+    color: #8e8e8e;
+    /* Fundo branco que cobre a linha divisória atrás do texto */
     background-color: #fff;
-    top: -6px;
+    /* Deslocamento vertical para centralizar no traço */
+    top: -8px;
+    /* Largura da máscara de fundo branco */
     width: 50px;
+    /* Centraliza o span horizontalmente */
     margin-left: -25px;
-    font-size: 14px;
+    /* Tamanho da fonte do separador */
+    font-size: 13px;
+    font-weight: 600;
 }
 
-
-/*Facebook login*/
+/* ==========================================================================
+   Links de Terceiros e Recuperação (Facebook & Esqueci a Senha)
+   ========================================================================== */
 #facebook-login {
+    /* Margem inferior de espaçamento */
     margin-bottom: 25px;
 }
 
 #facebook-login a {
+    /* Remove sublinhado */
     text-decoration: none;
+    /* Azul corporativo do Facebook */
     color: #385185;
+    /* Alinha ícone e texto lado a lado */
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
 #facebook-login img {
+    /* Dimensões do ícone do Facebook */
     width: 16px;
     height: 16px;
+    /* Espaço à direita antes do texto */
     margin-right: 8px;
 }
 
 #facebook-login span {
+    /* Texto em negrito */
     font-weight: bold;
-    font-size: 13px;
+    /* Tamanho de fonte do botão */
+    font-size: 14px;
     margin-top: 1px;
 }
 
-/*Forgot password*/
+/* Link de recuperação de senha */
 #forgot-pass {
     margin-bottom: 20px;
     font-size: 12px;
@@ -132,10 +226,14 @@ body {
 
 #forgot-pass a {
     text-decoration: none;
-    color: #373799;
+    /* Tom azul marinho escuro */
+    color: #00376b;
+    font-size: 12px;
 }
 
-/*Register*/
+/* ==========================================================================
+   Caixa de Cadastro (Não tem uma conta? Cadastre-se)
+   ========================================================================== */
 #register-container {
     background-color: #fff;
     border: 1px solid #dbdbdb;
@@ -146,40 +244,50 @@ body {
 
 #register-container p {
     font-size: 14px;
-    color: #262626;;
+    color: #262626;
 }
 
 #register-container a {
-    color: #4a95f6;
+    /* Azul do link de cadastro */
+    color: #0095f6;
     font-weight: bold;
     text-decoration: none;
 }
 
-/*Get App*/
+/* ==========================================================================
+   Seção de Download do Aplicativo
+   ========================================================================== */
 #get-app-container {
     text-align: center;
     width: 350px;
 }
 
 #get-app-container p {
+    /* Margens verticais */
     margin: 20px 0;
-    font-size: 13px;
+    font-size: 14px;
+    color: #262626;
 }
 
 #get-app-container a {
     text-decoration: none;
+    display: inline-block;
+    margin: 0 4px;
 }
 
 #get-app-container img {
+    /* Dimensões oficiais dos badges das lojas */
     width: 136px;
     height: 40px;
 }
 
-/*Footer*/
+/* ==========================================================================
+   Rodapé Institucional (Footer)
+   ========================================================================== */
 footer {
     text-align: left;
-    width: 1000px;
-    margin: 50px auto;
+    max-width: 1000px;
+    margin: 50px auto 30px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -189,10 +297,12 @@ footer {
 footer #footer-links {
     display: flex;
     list-style: none;
+    flex-wrap: wrap;
+    justify-content: center;
 }
 
 #footer-links li {
-    margin-right: 10px;
+    margin: 0 8px 8px;
 }
 
 #footer-links a,
@@ -203,16 +313,20 @@ footer #footer-links {
 }
 
 #copyright {
-    margin-top: 10px;
+    margin-top: 12px;
 }
 
-/*Mobile*/
+/* ==========================================================================
+   Responsividade (Mobile - Telas de até 450px)
+   ========================================================================== */
 @media (max-width: 450px) {
+    /* Fundo totalmente branco no mobile */
     body {
         background-color: #fff;
     }
 
-    #banner-container{
+    /* Oculta os mockups de smartphone na visualização móvel */
+    #banner-container {
         display: none;
     }
 
@@ -221,12 +335,14 @@ footer #footer-links {
         margin-top: 0;
     }
 
+    /* Os cartões ocupam 100% da tela sem bordas no mobile */
     #form-container,
     #form-box,
     #register-container,
     #get-app-container {
         width: 100%;
         border: none;
+        background-color: transparent;
     }
 
     footer {
@@ -236,9 +352,6 @@ footer #footer-links {
     #footer-links {
         flex-wrap: wrap;
         justify-content: center;
-    }
-
-    #footer-links {
         margin-bottom: 10px;
     }
 }

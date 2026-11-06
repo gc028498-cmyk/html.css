@@ -1,0 +1,119 @@
+<!-- Declaração do padrão HTML5 para renderização padrão nos navegadores -->
+<!DOCTYPE html>
+<!-- Elemento raiz definindo o idioma como português do Brasil -->
+<html lang="pt-BR">
+<!-- Cabeçalho do documento com metadados, viewport, CSS e scripts -->
+<head>
+    <!-- Codificação universal UTF-8 para suporte a caracteres e acentuação -->
+    <meta charset="UTF-8">
+    <!-- Configuração de escala da viewport para responsividade em smartphones e tablets -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Título exibido na aba do navegador -->
+    <title>iPhone 13 Pro - Apple (Brasil)</title>
+    <!-- Folha de estilo CSS com o design fiel à página oficial da Apple -->
+    <link rel="stylesheet" href="CSS/styles.css">
+    <!-- Script JavaScript para interação dinâmica de troca de cores do aparelho -->
+    <script src="JS/scripts.js" defer></script>
+</head>
+<!-- Corpo do documento que renderiza o showcase do produto -->
+<body>
+    <!-- Cabeçalho global fixo superior (Header da Apple) -->
+    <header>
+        <!-- Barra de navegação global com links institucionais -->
+        <nav>
+            <ul id="navbar">
+                <!-- Logotipo vetorial oficial da maçã da Apple -->
+                <li id="logo">
+                    <a href="#">
+                        <img src="img/logo_apple.svg" alt="Apple Store">
+                    </a>
+                </li>
+                <!-- Links de categorias da loja -->
+                <li><a href="#">Loja</a></li>
+                <li><a href="#">Mac</a></li>
+                <li><a href="#">iPad</a></li>
+                <li><a href="#">iPhone</a></li>
+                <li><a href="#">Watch</a></li>
+                <li><a href="#">AirPods</a></li>
+                <li><a href="#">Só na Apple</a></li>
+                <li><a href="#">Acessórios</a></li>
+                <li><a href="#">Suporte</a></li>
+            </ul>
+        </nav>
+        <!-- Sub-cabeçalho de produto (Sub-navbar) fixada com nome do modelo e botão de compra rápida -->
+        <div id="bottom-header">
+            <div id="bottom-header-inner">
+                <!-- Nome do modelo em destaque -->
+                <h3>iPhone 13 Pro</h3>
+                <!-- Links rápidos de navegação interna do produto -->
+                <div id="bottom-header-links">
+                    <a href="#">Visão geral</a>
+                    <a href="#">Mudar para o iPhone</a>
+                    <a href="#">Especificações</a>
+                    <!-- Botão azul característico de conversão / compra -->
+                    <a href="#" class="btn">Comprar</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Faixa promocional informativa (Ribbon) de pagamento e parcelamento -->
+    <div id="ribbon">
+        <p>Pague seu novo iPhone em até 12 parcelas ou economize 10% nos pagamentos à vista.
+            <a href="#">Saiba mais</a>
+        </p>
+    </div>
+
+    <!-- Conteúdo principal da apresentação do produto (Hero Section) -->
+    <main id="main-content">
+        <!-- Nome oficial do dispositivo -->
+        <h1 id="title">iPhone 13 Pro</h1>
+        <!-- Slogan minimalista e marcante -->
+        <p id="subtitle">É todo Pro.</p>
+        <!-- Texto descritivo dos avanços de hardware, câmeras e desempenho -->
+        <p id="description">
+            O iPhone 13 Pro é uma enorme evolução. Ele traz uma rapidez absurda a tudo
+            o que você faz e vem com novos recursos espetaculares para fotos e vídeos.
+            Tudo em dois tamanhos.
+        </p>
+        <!-- Preço base nacional do dispositivo -->
+        <p id="price">A partir de R$ 9.499</p>
+        <!-- Botão primário de compra -->
+        <a href="#" class="btn">Comprar</a>
+
+        <!-- Imagem central do smartphone que é atualizada interativamente ao trocar a cor -->
+        <img src="img/iphone_green.jpg" alt="iPhone 13 Pro Verde Alpino" id="product-image"/>
+        
+        <!-- Seletor visual de cores (Color Picker com amostras circulares) -->
+        <div id="image-picker">
+            <ul>
+                <!-- Cor 1: Verde-alpino (selecionado por padrão) -->
+                <li id="green" class="selected" title="Verde-alpino">
+                    <span class="color"></span>
+                    <span class="description">Verde-alpino</span>
+                </li>
+                <!-- Cor 2: Prateado -->
+                <li id="silver" title="Prateado">
+                    <span class="color"></span>
+                    <span class="description">Prateado</span>
+                </li>
+                <!-- Cor 3: Dourado -->
+                <li id="golden" title="Dourado">
+                    <span class="color"></span>
+                    <span class="description">Dourado</span>
+                </li>
+                <!-- Cor 4: Grafite -->
+                <li id="grafite" title="Grafite">
+                    <span class="color"></span>
+                    <span class="description">Grafite</span>
+                </li>
+                <!-- Cor 5: Azul-Sierra -->
+                <li id="blue" title="Azul-Sierra">
+                    <span class="color"></span>
+                    <span class="description">Azul-Sierra</span>
+                </li>
+            </ul>
+        </div>
+    </main>
+</body>
+</html>

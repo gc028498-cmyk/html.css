@@ -1,69 +1,100 @@
+<!-- Declaração do padrão HTML5 para navegadores web -->
 <!DOCTYPE html>
+<!-- Elemento raiz definindo o idioma como português do Brasil -->
 <html lang="pt-BR">
+<!-- Cabeçalho do documento com metadados, viewport, título e vinculação de folha de estilos -->
 <head>
+    <!-- Define a codificação universal de caracteres como UTF-8 para suporte a acentos -->
     <meta charset="UTF-8">
+    <!-- Configura a viewport para garantir renderização responsiva em telas de celular e computadores -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bula de remédios </title>
+    <!-- Título exibido na aba do navegador -->
+    <title>Bula de remédios - Noções Básicas Essenciais</title>
+    <!-- Link para a folha de estilo externa com a formatação da página -->
     <link rel="stylesheet" href="style.css">
 </head>
+<!-- Corpo do documento com cabeçalho de navegação e catálogo de medicamentos -->
 <body>
-<header>
-<nav>
+    <!-- Cabeçalho institucional com barra de navegação superior -->
+    <header>
+        <!-- Barra de navegação com logotipo e links do portal -->
+        <nav>
+            <!-- Imagem do logotipo da marca farmacêutica -->
+            <img src="ache.png" alt="Logotipo Aché Laboratórios" class="logo">
 
-<img src="ache.png" alt="Logo">
+            <!-- Lista não ordenada contendo os links de navegação principal -->
+            <ul>
+                <!-- Link para a página inicial -->
+                <li><a href="https://www.ache.com.br/" target="_blank">Home</a></li>
+                <!-- Link para o blog de saúde -->
+                <li><a href="https://www.ache.com.br/" target="_blank">Blog</a></li>
+                <!-- Link para a área de contato e SAC -->
+                <li><a href="https://www.ache.com.br/" target="_blank">Contato</a></li>
+            </ul>
+        </nav>
 
+        <!-- Subtítulo informativo explicando o propósito educativo da página -->
+        <h5>Esse é um site com o intuito de trazer informações sobre remédios em geral</h5>
+    </header>
 
-<ul>
-    <li><a href="https://www.ache.com.br/">Home</a></li>
-    <li><a href="https://www.ache.com.br/">Blog</a></li>
-        <li>
-            <a href="https://www.ache.com.br/">Contato</a>
-        </li>
-</ul>
-</nav>
+    <!-- Conteúdo principal contendo a listagem de medicamentos em formato de cartões -->
+    <main class="catalogo-remedios">
+        <!-- Primeiro cartão de medicamento: Novalgina -->
+        <div class="card-produto">
+            <!-- Imagem da embalagem do medicamento -->
+            <img src="novalgina.jpeg" alt="Novalgina Gotas / Comprimidos" class="card-produto__img">
+            <!-- Bloco de informações textuais do produto -->
+            <div class="card-produto__info">
+                <!-- Tag de categoria farmacológica -->
+                <span class="card-produto__categoria">Analgésico e Antitérmico</span>
+                <!-- Nome comercial do remédio -->
+                <h3 class="card-produto__nome">Novalgina</h3>
+                <!-- Descrição resumida da indicação terapêutica -->
+                <p class="card-produto__desc">
+                    Indicado para dores e febre. Age rapidamente no alívio de sintomas no organismo.
+                </p>
+                <!-- Botão com link para acessar a bula completa -->
+                <a href="#" class="card-produto__btn">Ver bula</a>
+            </div>
+        </div>
 
-    <h5>Essse é um site com o intuito de trazer informações sobre remédios em geral</h5>
+        <!-- Segundo cartão de medicamento: Dorflex -->
+        <div class="card-produto">
+            <!-- Imagem da embalagem do remédio Dorflex -->
+            <img src="dorflex.png" alt="Dorflex Comprimidos" class="card-produto__img">
+            <!-- Informações descritivas -->
+            <div class="card-produto__info">
+                <!-- Categoria farmacológica -->
+                <span class="card-produto__categoria">Relaxante Muscular e Analgésico</span>
+                <!-- Nome comercial -->
+                <h3 class="card-produto__nome">Dorflex</h3>
+                <!-- Indicação terapêutica -->
+                <p class="card-produto__desc">
+                    Indicado para o alívio da dor associada a contraturas musculares e dores de cabeça tensionais.
+                </p>
+                <!-- Botão de acesso à bula -->
+                <a href="#" class="card-produto__btn">Ver bula</a>
+            </div>
+        </div>
 
-
-<div class="card-produto">
-  <img src="novalgina.jpeg" alt="Nome do remédio" class="card-produto__img">
-  <div class="card-produto__info">
-    <span class="card-produto__categoria">Analgésico</span>
-    <h3 class="card-produto__nome">Novalgina</h3>
-    <p class="card-produto__desc">
-      Indicado para dores e febre. Age rapidamente no organismo.
-    </p>
-    <a href="#" class="card-produto__btn">Ver bula</a>
-
-<div class="card-produto">
-  <img src="dorflex.png" alt="Nome do remédio" class="card-produto__img">
-  <div class="card-produto__info">
-    <span class="card-produto__categoria">Analgésico</span>
-    <h3 class="card-produto__nome">Doxflex</h3>
-    <p class="card-produto__desc">
-      Indicado para dores e febre. Age rapidamente no organismo.
-    </p>
-    <a href="#" class="card-produto__btn">Ver bula</a>
-  </div>
-</div>
-
-
-<div class="card-produto">
-  <img src="paracetamol.png" alt="Nome do remédio" class="card-produto__img">
-  <div class="card-produto__info">
-    <span class="card-produto__categoria">Analgésico</span>
-    <h3 class="card-produto__nome">Paracetamol</h3>
-    <p class="card-produto__desc">
-      Indicado para dores e febre. Age rapidamente no organismo.
-    </p>
-    <a href="#" class="card-produto__btn">Ver bula</a>
-  </div>
-</div>
-
-
-  </div>
-</div>
-
-</header>
+        <!-- Terceiro cartão de medicamento: Paracetamol -->
+        <div class="card-produto">
+            <!-- Imagem da embalagem do Paracetamol -->
+            <img src="paracetamol.png" alt="Paracetamol Genérico" class="card-produto__img">
+            <!-- Bloco descritivo -->
+            <div class="card-produto__info">
+                <!-- Categoria farmacológica -->
+                <span class="card-produto__categoria">Analgésico e Antitérmico</span>
+                <!-- Nome comercial / genérico -->
+                <h3 class="card-produto__nome">Paracetamol</h3>
+                <!-- Descrição médica resumida -->
+                <p class="card-produto__desc">
+                    Indicado para redução da febre e alívio temporário de dores leves a moderadas.
+                </p>
+                <!-- Botão de consulta da bula -->
+                <a href="#" class="card-produto__btn">Ver bula</a>
+            </div>
+        </div>
+    </main>
 </body>
 </html>

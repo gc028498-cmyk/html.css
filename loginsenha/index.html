@@ -1,78 +1,92 @@
- <!DOCTYPE html>
+<!-- Declaração do tipo de documento: informa ao navegador que o documento utiliza a especificação HTML5 -->
+<!DOCTYPE html>
+<!-- Tag raiz do documento HTML, definindo o idioma como português do Brasil (pt-BR) para acessibilidade e leitores de tela -->
 <html lang="pt-BR">
+<!-- Cabeçalho do documento contendo metadados, viewport, título e vinculação de estilo -->
 <head>
+    <!-- Define o conjunto de caracteres como UTF-8, permitindo acentuação e caracteres especiais -->
     <meta charset="UTF-8">
+    <!-- Configura a viewport para que o layout se ajuste automaticamente à largura de diferentes telas (responsividade) -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Título exibido na aba superior do navegador -->
     <title>Página de login da empresa</title>
+    <!-- Link para a folha de estilo CSS externa onde toda a parte visual e criativa é definida -->
     <link rel="stylesheet" href="style.css"> 
-    <!-- //*Ponto de partida onde o css roda*// -->
 </head>
+<!-- Corpo do documento que abriga os componentes visuais da tela de autenticação -->
 <body>
-    <form action="">
-    <div class="titulo">    
-    <h1>Faça o seu login</h1>
-    <div class="barra-horizontal"></div>
-    </div>
-
-    <div class="campo-input">
-    <label for="email">Seu e-mail*</label>
-    <input type="email" id="e-mail" placeholder="Digite seu e-mail"/> 
-    </div>
-
-    <!-- //*o type atua como a barra que tem para digitar, deve programa-la para receber o item, sendo número ou letra*// -->
-
-    <!-- Envolvemos input + botão numa div -->
-  <div class="campo-input">
-    <label for="password">Sua senha*</label>
-    <div class="campo-senha">
-    <input type="password" id="password" placeholder="Digite sua senha" />
-    <button type="button" id="btn-senha" aria-label="Mostrar senha">👁️</button>
-        <!-- Botão com ícone de olho -->
+    <!-- Formulário principal de autenticação: agrupa todos os campos de login e botão de envio -->
+    <form action="#">
+        <!-- Bloco do título do cartão de login -->
+        <div class="titulo">    
+            <!-- Título principal em nível H1 informando a ação esperada do usuário -->
+            <h1>Faça o seu login</h1>
+            <!-- Barra decorativa horizontal verde abaixo do título para compor a identidade visual -->
+            <div class="barra-horizontal"></div>
         </div>
-    </div>
 
-    <!-- //*o type atua como a barra que tem para digitar, deve programa-la para receber o item, sendo número ou letra*// -->
+        <!-- Grupo de entrada para o e-mail do usuário -->
+        <div class="campo-input">
+            <!-- Rótulo descritivo do campo e-mail vinculado pelo atributo 'for' -->
+            <label for="email">Seu e-mail*</label>
+            <!-- Campo de entrada do tipo email com placeholder instrutivo -->
+            <input type="email" id="email" placeholder="Digite seu e-mail" required/> 
+        </div>
 
-    <div class="lembrar-me">
-    <p>Lembra-me</p>
-    <input type="checkbox"> 
-    <!-- //*caixinha que desmarca e marca*// -->
-    </div>
+        <!-- Grupo de entrada para a senha com botão integrado de alternância de visibilidade -->
+        <div class="campo-input">
+            <!-- Rótulo descritivo do campo de senha -->
+            <label for="password">Sua senha*</label>
+            <!-- Contêiner flexível que posiciona o input de senha e o botão de mostrar/ocultar lado a lado -->
+            <div class="campo-senha">
+                <!-- Campo de senha com caracteres mascarados por padrão (type="password") -->
+                <input type="password" id="password" placeholder="Digite sua senha" required/>
+                <!-- Botão com ícone de olho para permitir ao usuário alternar a visualização da senha -->
+                <button type="button" id="btn-senha" aria-label="Mostrar senha">👁️</button>
+            </div>
+        </div>
 
-    <button>Entrar</button>
+        <!-- Bloco de opção "Lembrar-me" (checkbox) -->
+        <div class="lembrar-me">
+            <!-- Texto explicativo da opção -->
+            <p>Lembra-me</p>
+            <!-- Caixa de seleção booleana para manter a sessão conectada -->
+            <input type="checkbox" id="lembrar"> 
+        </div>
 
-    <p class="esqueceu-senha"> Esqueceu sua senha? <a href="https://www.linkedin.com/in/gabriel-carvalho-de-oliveira-36394016a/">Clque aqui!</a></p>
+        <!-- Botão primário com degradê azul para submissão dos dados de login -->
+        <button type="submit">Entrar</button>
+
+        <!-- Parágrafo com link de redirecionamento para recuperação de senha -->
+        <p class="esqueceu-senha">Esqueceu sua senha? <a href="https://www.linkedin.com/in/gabriel-carvalho-de-oliveira-36394016a/" target="_blank">Clique aqui!</a></p>
     </form>
 
+    <!-- Script JavaScript embutido para controlar a alternância de exibição da senha -->
+    <script>
+      // 1. Seleciona o campo de entrada da senha pelo ID
+      const inputSenha = document.getElementById('password');
+      // Seleciona o botão com o ícone do olho
+      const btnSenha   = document.getElementById('btn-senha');
+
+      // 2. Adiciona um ouvinte para o evento de clique no botão do olho
+      btnSenha.addEventListener('click', function() {
+        // 3. Verifica se o tipo atual é 'password' (oculto)
+        if (inputSenha.type === 'password') {
+          // Altera para 'text' para revelar os caracteres da senha digitada
+          inputSenha.type = 'text';
+          // Altera o emoji para macaco tapando os olhos indicando estado visível
+          btnSenha.textContent = '🙈';
+          // Atualiza a acessibilidade informando aos leitores de tela que agora o clique esconderá a senha
+          btnSenha.setAttribute('aria-label', 'Esconder senha');
+        } else {
+          // Se já estava visível, volta para 'password' mascarando os caracteres
+          inputSenha.type = 'password';
+          // Restaura o emoji original do olho
+          btnSenha.textContent = '👁️';
+          // Atualiza o atributo aria-label para mostrar senha
+          btnSenha.setAttribute('aria-label', 'Mostrar senha');
+        }
+      });
+    </script>
 </body>
-
-<script>
-  // 1. Pega os elementos pelo id
-  const inputSenha = document.getElementById('password');
-  const btnSenha   = document.getElementById('btn-senha');
-
-  // 2. Escuta o clique no botão
-  btnSenha.addEventListener('click', function() {
-
-    // 3. Verifica o tipo atual e alterna
-    if (inputSenha.type === 'password') {
-      inputSenha.type = 'text';   // mostra a senha
-      btnSenha.textContent = '🙈'; // muda o ícone
-      btnSenha.setAttribute('aria-label', 'Esconder senha');
-    } else {
-      inputSenha.type = 'password'; // esconde a senha
-      btnSenha.textContent = '👁️';  // volta o ícone original
-      btnSenha.setAttribute('aria-label', 'Mostrar senha');
-    }
-
-  });
-</script>
-
 </html>
-<!-- A base para esse arquivo e esse login/ senha é o html, o CSS é a parte criativa e onde aplica as modificações e deixar mais amigavel
-
-"form" é um conjunto dentro de um código
-"Div" são pequenas sessões
-alt + z(atalho)
-ctrl + ;(atalho)
--->

@@ -1,0 +1,159 @@
+/* ==========================================================================
+   Reset e Estilos Gerais
+   ========================================================================== */
+* {
+    /* Remove margens externas padrão de todos os elementos */
+    margin: 0;
+    /* Remove preenchimentos internos padrão */
+    padding: 0;
+    /* Define Helvetica como a fonte padrão */
+    font-family: Helvetica, Arial, sans-serif;
+    /* Garante modelo de caixa consistente */
+    box-sizing: border-box;
+}
+
+/* Corpo da página com fundo em degradê gradiente vibrante */
+body {
+    /* Centraliza os textos horizontalmente */
+    text-align: center;
+    /* Espaçamento interno de 2rem */
+    padding: 2rem;
+    /* Ocupa pelo menos 100% da altura da viewport */
+    min-height: 100vh;
+    /* Gradiente linear do vermelho vibrante ao roxo profundo */
+    background: linear-gradient(180deg, #db4444 0%, #3f24dd 98%);
+    /* Texto padrão na cor branca */
+    color: #fff;
+}
+
+/* Espaçamento inferior para títulos */
+h2 {
+    margin-bottom: 1rem;
+}
+
+/* ==========================================================================
+   Formulário de Entrada de Dados (Card Branco)
+   ========================================================================== */
+#multiplication-form {
+    /* Flexbox para alinhar inputs e botão */
+    display: flex;
+    /* Centraliza os elementos */
+    justify-content: center;
+    align-items: center;
+    /* Permite quebra de linha em telas pequenas */
+    flex-wrap: wrap;
+    /* Largura máxima do cartão */
+    max-width: 340px;
+    /* Centraliza horizontalmente com margens */
+    margin: 1.5rem auto;
+    /* Preenchimento interno */
+    padding: 1.5rem;
+    /* Fundo branco */
+    background-color: #fff;
+    /* Bordas bem arredondadas */
+    border-radius: 1rem;
+    /* Texto escuro dentro do cartão */
+    color: #333;
+    /* Sombra elegante */
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* Controles individuais do formulário (Label + Input) */
+.form-control {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100px;
+    margin: 0 0.5rem 1rem;
+}
+
+/* Rótulos dos campos */
+.form-control label {
+    margin-bottom: 0.6rem;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+/* Campos de entrada numérica */
+.form-control input {
+    padding: 0.6rem 0.4rem;
+    border: 1px solid #ccc;
+    width: 70px;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-control input:focus {
+    border-color: #3f24dd;
+}
+
+/* Botão de envio "Gerar tabuada" */
+#multiplication-form input[type="submit"] {
+    max-height: 50px;
+    padding: 0.8rem 1.4rem;
+    width: 100%;
+    color: #fff;
+    background-color: #333;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.95rem;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+#multiplication-form input[type="submit"]:hover {
+    background-color: #222;
+}
+
+#multiplication-form input[type="submit"]:active {
+    transform: scale(0.98);
+}
+
+/* ==========================================================================
+   Tabela e Operações Geradas
+   ========================================================================== */
+#multiplication-operations {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 340px;
+    margin: 1rem auto;
+    padding: 2rem 1.5rem;
+    background-color: #fff;
+    color: #333;
+    border-radius: 1rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* Linha individual de operação matemática (ex: 5 x 1 = 5) */
+#multiplication-operations .row {
+    display: flex;
+    justify-content: space-between;
+    border: 1px solid #e0e0e0;
+    border-bottom: none;
+    padding: 0.6rem 1rem;
+    width: 100%;
+    max-width: 220px;
+    font-size: 1.05rem;
+}
+
+/* Aplica borda inferior na última linha para fechar o quadro */
+#multiplication-operations .row:last-child {
+    border-bottom: 1px solid #e0e0e0;
+}
+
+/* Operação à esquerda */
+#multiplication-operations .operation {
+    color: #555;
+}
+
+/* Resultado numérico à direita em destaque */
+#multiplication-operations .result {
+    font-weight: bold;
+    color: #3f24dd;
+    margin-left: 0.4rem;
+}

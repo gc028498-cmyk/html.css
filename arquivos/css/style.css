@@ -1,0 +1,158 @@
+/* ==========================================================================
+   Reset Global e Estilos Gerais
+   Zera espaçamentos padrão do navegador e padroniza o modelo de caixa
+   ========================================================================== */
+* {
+    /* Remove a margem externa padrão de todos os elementos */
+    margin: 0;
+    /* Remove o preenchimento interno padrão de todos os elementos */
+    padding: 0;
+    /* Faz com que a largura/altura incluam padding e borda no cálculo dimensional */
+    box-sizing: border-box;
+    /* Define a família tipográfica Roboto como padrão para todo o documento */
+    font-family: 'Roboto', sans-serif;
+}
+
+/* Estilização do corpo (body) da página */
+body {
+    /* Define layout flexível para centralizar o conteúdo na tela */
+    display: flex;
+    /* Alinha o contêiner verticalmente ao centro */
+    align-items: center;
+    /* Alinha o contêiner horizontalmente ao centro */
+    justify-content: center;
+    /* Garante que o corpo ocupe pelo menos 100% da altura da janela visível */
+    min-height: 100vh;
+    /* Cor de fundo verde vibrante para destacar o card central */
+    background-color: #34db7a;
+}
+
+/* ==========================================================================
+   Container Principal (Card do Gerador)
+   ========================================================================== */
+.container {
+    /* Fundo branco limpo para o cartão principal */
+    background-color: #fff;
+    /* Altura inicial compacta antes de o QR Code ser gerado */
+    height: 260px;
+    /* Largura fixa do cartão para boa proporção em telas */
+    width: 400px;
+    /* Cantos arredondados para um design moderno e suave */
+    border-radius: 10px;
+    /* Espaçamento interno de 20px em todos os lados */
+    padding: 20px;
+    /* Transição suave de 0.2s para animar a expansão da altura */
+    transition: 0.2s;
+}
+
+/* Estado ativo do contêiner (quando o QR Code foi gerado com sucesso) */
+.container.active {
+    /* Expande a altura do card para 500px para acomodar a imagem do QR Code */
+    height: 500px;
+}
+
+/* ==========================================================================
+   Cabeçalho do Gerador
+   ========================================================================== */
+#qr-header {
+    /* Centraliza todo o texto do cabeçalho */
+    text-align: center;
+}
+
+/* Título principal dentro do cabeçalho */
+#qr-header h1 {
+    /* Tamanho de fonte destacado (1.8 rem) */
+    font-size: 1.8rem;
+    /* Espaçamento inferior para distanciar do parágrafo */
+    margin-bottom: 10px;
+}
+
+/* Parágrafo explicativo dentro do cabeçalho */
+#qr-header p {
+    /* Tom de cinza escuro para boa legibilidade sem contraste agressivo */
+    color: #444;
+    /* Tamanho de fonte reduzido para texto de apoio */
+    font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   Formulário de Entrada e Ação
+   ========================================================================== */
+#qr-form {
+    /* Margens superior/inferior de 20px e laterais de 15px */
+    margin: 20px 15px;
+}
+
+/* Estilos compartilhados entre o campo de texto e o botão */
+#qr-form input, #qr-form button {
+    /* Ocupam 100% da largura do contêiner do formulário */
+    width: 100%;
+    /* Altura consistente de 55px proporcionando boa área de toque */
+    height: 55px;
+    /* Remove bordas nativas do navegador */
+    border: none;
+    /* Arredondamento suave de 5px nas bordas */
+    border-radius: 5px;
+    /* Tamanho do texto interno padronizado */
+    font-size: 0.9rem;
+}
+
+/* Estilo específico do campo de digitação */
+#qr-form input {
+    /* Borda sutil cinza para delimitar o campo */
+    border: 1px solid #777;
+    /* Espaçamento interno para que o texto não cole nas bordas */
+    padding: 10px 15px;   
+}
+
+/* Estilo específico do botão de submissão */
+#qr-form button {
+    /* Cor de fundo verde escuro para destaque da ação primária */
+    background-color: #086824;
+    /* Texto na cor branca */
+    color: #fff;
+    /* Peso da fonte para maior destaque */
+    font-weight: bold;
+    /* Afasta o botão do campo de texto acima */
+    margin-top: 20px;
+    /* Altera o cursor para mãozinha indicando elemento clicável */
+    cursor: pointer;
+    /* Leve transparência para permitir efeito no hover */
+    opacity: 0.9;
+    /* Transição suave de 0.4s nas mudanças de estado */
+    transition: 0.4s;
+}
+
+/* Efeito ao passar o mouse sobre o botão */
+#qr-form button:hover {
+    /* Torna o botão 100% opaco e mais vívido */
+    opacity: 1;
+}
+
+/* ==========================================================================
+   Área de Exibição do QR Code
+   ========================================================================== */
+#qr-code {
+    /* Inicialmente invisível (opacidade zero) até que a imagem seja carregada */
+    opacity: 0;
+    /* Borda cinza clara ao redor da caixa de exibição */
+    border: 1px solid #ccc;
+    /* Preenchimento vertical de 30px e horizontal nulo */
+    padding: 30px 0;
+    /* Margem para separar do formulário */
+    margin: 20px 15px;
+    /* Ativa flexbox para centralizar a imagem */
+    display: flex;
+    /* Centraliza a imagem do QR Code horizontalmente */
+    justify-content: center;
+    /* Arredondamento suave das bordas */
+    border-radius: 5px;
+    /* Transição suave de opacidade de 0.5s para fade-in */
+    transition: 0.5s;
+}
+
+/* Quando o contêiner principal recebe a classe .active */
+.container.active #qr-code {
+    /* Torna o QR Code totalmente visível com transição suave */
+    opacity: 1;
+}

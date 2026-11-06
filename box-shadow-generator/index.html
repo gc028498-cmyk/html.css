@@ -1,0 +1,207 @@
+<!-- Declaração do tipo de documento HTML5 -->
+<!DOCTYPE html>
+<!-- Elemento raiz da página configurando o idioma como inglês (ou português) -->
+<html lang="pt-BR">
+  <!-- Cabeçalho com configurações de charset, viewport, título e arquivos externos -->
+  <head>
+    <!-- Codificação de caracteres UTF-8 para suporte a caracteres acentuados -->
+    <meta charset="UTF-8" />
+    <!-- Compatibilidade com versões antigas do navegador Internet Explorer / Edge Legado -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <!-- Configuração de viewport para responsividade em smartphones e tablets -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Título exibido na aba do navegador -->
+    <title>Gerador de Box Shadow</title>
+    <!-- Link para a folha de estilos CSS da aplicação -->
+    <link rel="stylesheet" href="css/styles.css" />
+    <!-- Script JavaScript carregado de forma assíncrona/diferida (executa após parse do HTML) -->
+    <script src="js/scripts.js" defer></script>
+  </head>
+  <!-- Corpo da página contendo a interface do gerador -->
+  <body>
+    <!-- Contêiner principal dividindo os controles e a área de visualização (preview) -->
+    <div id="box-shadow-generator">
+      <!-- Coluna esquerda contendo os controles deslizantes (sliders) e campos de referência -->
+      <div id="controls-container">
+        <!-- Título da seção de controles -->
+        <h2>Configurações da Box Shadow:</h2>
+
+        <!-- Controle de Deslocamento Horizontal (Offset-X) -->
+        <div class="form-control">
+          <!-- Bloco do controle deslizante (slider) -->
+          <div class="range-input">
+            <!-- Rótulo descritivo do campo horizontal -->
+            <label for="horizontal">Deslocamento horizontal:</label>
+            <!-- Input do tipo slider para controlar a posição horizontal da sombra (-100px a +100px) -->
+            <input
+              type="range"
+              id="horizontal"
+              name="horizontal"
+              min="-100"
+              max="100"
+              value="5"
+            />
+          </div>
+          <!-- Bloco de entrada textual para exibição e referência do valor numérico em px -->
+          <div class="reference-input">
+            <!-- Campo de texto espelhando o valor do slider horizontal -->
+            <input type="text" id="horizontal-value" name="horizontal-value" />
+            <!-- Unidade de medida em pixels -->
+            <p>px</p>
+          </div>
+        </div>
+
+        <!-- Controle de Deslocamento Vertical (Offset-Y) -->
+        <div class="form-control">
+          <!-- Bloco do slider vertical -->
+          <div class="range-input">
+            <!-- Rótulo do campo vertical -->
+            <label for="vertical">Deslocamento vertical:</label>
+            <!-- Input do tipo slider para controlar a posição vertical da sombra (-100px a +100px) -->
+            <input
+              type="range"
+              id="vertical"
+              name="vertical"
+              min="-100"
+              max="100"
+              value="5"
+            />
+          </div>
+          <!-- Bloco de referência numérica em px -->
+          <div class="reference-input">
+            <!-- Campo de texto espelhando o valor do slider vertical -->
+            <input type="text" id="vertical-value" name="vertical-value" />
+            <!-- Unidade de medida em pixels -->
+            <p>px</p>
+          </div>
+        </div>
+
+        <!-- Controle de Intensidade do Borrão (Blur Radius) -->
+        <div class="form-control">
+          <!-- Bloco do slider de blur -->
+          <div class="range-input">
+            <!-- Rótulo descritivo para o efeito de desfoque -->
+            <label for="blur">Intensidade do borrão (Blur):</label>
+            <!-- Input slider para o raio de desfoque da sombra (0px a 100px) -->
+            <input
+              type="range"
+              id="blur"
+              name="blur"
+              min="0"
+              max="100"
+              value="10"
+            />
+          </div>
+          <!-- Bloco de exibição numérica do blur em px -->
+          <div class="reference-input">
+            <!-- Campo de texto com o valor atual do blur -->
+            <input type="text" id="blur-value" name="blur-value" />
+            <!-- Unidade de medida em pixels -->
+            <p>px</p>
+          </div>
+        </div>
+
+        <!-- Controle de Espalhamento da Sombra (Spread Radius) -->
+        <div class="form-control">
+          <!-- Bloco do slider de spread -->
+          <div class="range-input">
+            <!-- Rótulo explicativo para o espalhamento -->
+            <label for="spread">Intensidade do espalhamento (Spread):</label>
+            <!-- Input slider para aumentar ou diminuir a extensão da sombra (-100px a +100px) -->
+            <input
+              type="range"
+              id="spread"
+              name="spread"
+              min="-100"
+              max="100"
+              value="3"
+            />
+          </div>
+          <!-- Bloco de referência numérica do spread em px -->
+          <div class="reference-input">
+            <!-- Campo de texto refletindo o valor de spread -->
+            <input type="text" id="spread-value" name="spread-value" />
+            <!-- Unidade em pixels -->
+            <p>px</p>
+          </div>
+        </div>
+
+        <!-- Controle de Seleção de Cor da Sombra -->
+        <div class="form-control">
+          <!-- Bloco do seletor nativo de cor -->
+          <div class="range-input">
+            <!-- Rótulo descritivo para a cor da sombra -->
+            <label for="color">Cor da sombra:</label>
+            <!-- Input do tipo color que abre a paleta de cores do sistema operacional -->
+            <input type="color" id="color" name="color" value="#000000" />
+          </div>
+          <!-- Bloco de exibição textual do código hexadecimal da cor -->
+          <div class="reference-input">
+            <!-- Campo de texto mostrando o valor HEX da cor (ex: #000000) -->
+            <input type="text" id="color-value" name="color-value" />
+          </div>
+        </div>
+
+        <!-- Controle de Opacidade / Transparência (Alpha) -->
+        <div class="form-control">
+          <!-- Bloco do slider de opacidade -->
+          <div class="range-input">
+            <!-- Rótulo descritivo da opacidade -->
+            <label for="opacity">Opacidade:</label>
+            <!-- Slider variando de 0 (transparente) a 1 (sólido) com passos de 0.01 -->
+            <input
+              type="range"
+              id="opacity"
+              name="opacity"
+              min="0"
+              max="1"
+              value="1"
+              step="0.01"
+            />
+          </div>
+          <!-- Bloco numérico para o valor da opacidade -->
+          <div class="reference-input">
+            <!-- Campo de texto com o valor decimal da opacidade -->
+            <input type="text" id="opacity-value" name="opacity-value" />
+          </div>
+        </div>
+
+        <!-- Opção de Sombra Interna (Inset Shadow) -->
+        <div class="form-control">
+          <!-- Checkbox para ativar ou desativar o modo inset -->
+          <div class="range-input">
+            <!-- Rótulo perguntando se a sombra deve ser interna -->
+            <label for="inset">Sombra interna? (Inset)</label>
+            <!-- Caixa de seleção booleana para aplicar a palavra-chave 'inset' -->
+            <input type="checkbox" id="inset" name="inset" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Coluna direita contendo a caixa de pré-visualização visual em tempo real -->
+      <div id="preview">
+        <!-- Título da caixa de visualização -->
+        <h2>Preview do efeito gerado:</h2>
+        <!-- Elemento de teste onde a propriedade CSS box-shadow é aplicada dinamicamente -->
+        <div id="box"></div>
+      </div>
+    </div>
+
+    <!-- Seção inferior que exibe as regras de CSS prontas para copiar -->
+    <div id="generated-rule">
+      <!-- Título orientativo para o desenvolvedor copiar o código -->
+      <h2>Copie e cole no seu arquivo de CSS:</h2>
+      <!-- Caixa clicável contendo as regras CSS geradas (com prefixos de compatibilidade) -->
+      <div id="rules-area">
+        <!-- Regra padrão W3C para box-shadow -->
+        <p id="rule">box-shadow: <span></span></p>
+        <!-- Regra com prefixo -webkit- para navegadores baseados em WebKit/Blink legados -->
+        <p id="webkit-rule">-webkit-box-shadow: <span></span></p>
+        <!-- Regra com prefixo -moz- para versões antigas do navegador Mozilla Firefox -->
+        <p id="moz-rule">-moz-box-shadow: <span></span></p>
+      </div>
+      <!-- Texto instrutivo com feedback ao clicar para copiar para a área de transferência -->
+      <p id="copy-instructions">Clique no quadro acima para copiar as regras</p>
+    </div>
+  </body>
+</html>

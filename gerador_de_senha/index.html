@@ -1,0 +1,144 @@
+<!-- Declaração padrão do tipo de documento HTML5 -->
+<!DOCTYPE html>
+<!-- Elemento raiz configurando idioma para português do Brasil -->
+<html lang="pt-BR">
+  <!-- Cabeçalho contendo metadados, conexões de fontes, estilos e scripts -->
+  <head>
+    <!-- Codificação universal UTF-8 para suporte a acentos e caracteres especiais -->
+    <meta charset="UTF-8" />
+    <!-- Compatibilidade com navegadores legados -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <!-- Configuração de escala da viewport para telas móveis responsivas -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Título que identifica a aplicação na aba do navegador -->
+    <title>Gerador de Senhas Seguras</title>
+
+    <!-- Pré-conexão com servidores do Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Importação da fonte moderna Montserrat em várias variações de peso -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Inclusão do arquivo CSS de estilos -->
+    <link rel="stylesheet" href="css/styles.css" />
+    <!-- Inclusão do arquivo JavaScript com defer para execução após o parse do HTML -->
+    <script src="js/scripts.js" defer></script>
+  </head>
+  <!-- Corpo da página com o cartão de cadastro e gerador de senha -->
+  <body>
+    <!-- Contêiner principal dividido em duas metades (banner à esquerda e formulário à direita) -->
+    <div id="register-container">
+      <!-- Coluna da esquerda: Banner decorativo com imagem de fundo -->
+      <div id="register-banner">
+        <!-- Camada de overlay translúcida para contraste e legibilidade do texto -->
+        <div id="banner-layer">
+          <!-- Mensagem de boas-vindas do banner -->
+          <h1>Seja bem-vindo</h1>
+        </div>
+      </div>
+
+      <!-- Coluna da direita: Formulário de registro com gerador de senha embutido -->
+      <form id="register-form">
+        <!-- Título do formulário -->
+        <h2>Crie sua conta:</h2>
+        <!-- Descrição orientando o usuário -->
+        <p>Registre-se para utilizar todas as funcionalidades do sistema</p>
+
+        <!-- Campo: Nome completo -->
+        <div class="form-control">
+          <label for="name">Nome</label>
+          <input
+            type="text"
+            name="name"
+            id="name"
+            placeholder="Digite seu nome"
+            required
+          />
+        </div>
+
+        <!-- Campo: E-mail -->
+        <div class="form-control">
+          <label for="email">E-mail</label>
+          <input
+            type="email"
+            name="email"
+            id="email"
+            placeholder="Digite seu e-mail"
+            required
+          />
+        </div>
+
+        <!-- Campo: Senha -->
+        <div class="form-control">
+          <label for="password">Senha</label>
+          <input
+            type="password"
+            name="password"
+            id="password"
+            placeholder="Digite a sua senha"
+            required
+          />
+        </div>
+
+        <!-- Gatilho de texto clicável para abrir as opções do gerador de senhas -->
+        <p>
+          Quer ajuda para criar uma senha segura?
+          <span id="open-generate-password">Clique aqui.</span>
+        </p>
+
+        <!-- Caixa retrátil com as opções customizáveis de geração (inicialmente oculta com .hide) -->
+        <div id="generate-options" class="hide">
+          <p>Selecione as opções que você deseja:</p>
+          <!-- Opção: Quantidade de caracteres da senha -->
+          <div class="form-control">
+            <label for="length">Quantidade de caracteres:</label>
+            <input type="text" id="length" name="length" value="10" />
+          </div>
+          <!-- Opção: Incluir letras maiúsculas e minúsculas -->
+          <div class="form-control">
+            <label for="letters">Letras (a-z, A-Z):</label>
+            <input type="checkbox" id="letters" name="letters" checked />
+          </div>
+          <!-- Opção: Incluir números -->
+          <div class="form-control">
+            <label for="numbers">Números (0-9):</label>
+            <input type="checkbox" id="numbers" name="numbers" checked />
+          </div>
+          <!-- Opção: Incluir caracteres especiais/símbolos -->
+          <div class="form-control">
+            <label for="symbols">Símbolos (!@#$...):</label>
+            <input type="checkbox" id="symbols" name="symbols" checked />
+          </div>
+          <!-- Botão que executa o algoritmo de geração da senha -->
+          <button id="generate-password">Criar senha</button>
+        </div>
+
+        <!-- Área de exibição da senha gerada e botão de cópia rápida -->
+        <div id="generated-password">
+          <p>Aqui está a sua senha:</p>
+          <!-- Tag H4 onde a string da senha gerada é injetada -->
+          <h4></h4>
+          <!-- Botão para copiar a senha para a área de transferência -->
+          <button id="copy-password">Copiar</button>
+        </div>
+
+        <!-- Campo: Confirmação de senha -->
+        <div class="form-control">
+          <label for="confirmpassword">Confirmação de Senha</label>
+          <input
+            type="password"
+            name="confirmpassword"
+            id="confirmpassword"
+            placeholder="Confirme a sua senha"
+            required
+          />
+        </div>
+
+        <!-- Botão principal de submissão do formulário -->
+        <input type="submit" value="Cadastrar" />
+      </form>
+    </div>
+  </body>
+</html>

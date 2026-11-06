@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Help Desk</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Help Desk</h1>
+  </header>
+
+  <main>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard">
+      <h2>Dashboard</h2>
+      <div class="cards">
+        <div class="card">
+          <span class="card-numero" id="total">0</span>
+          <span class="card-titulo">Total</span>
+        </div>
+        <div class="card">
+          <span class="card-numero" id="abertos">0</span>
+          <span class="card-titulo">Abertos</span>
+        </div>
+        <div class="card">
+          <span class="card-numero" id="andamento">0</span>
+          <span class="card-titulo">Em andamento</span>
+        </div>
+        <div class="card">
+          <span class="card-numero" id="resolvidos">0</span>
+          <span class="card-titulo">Resolvidos</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMULÁRIO -->
+    <section id="novo-chamado">
+      <h2>Novo chamado</h2>
+      <form id="form-chamado">
+
+        <label for="titulo">Título</label>
+        <input type="text" id="titulo" required>
+
+        <label for="descricao">Descrição</label>
+        <textarea id="descricao" rows="4" required></textarea>
+
+        <label for="prioridade">Prioridade</label>
+        <select id="prioridade">
+          <option value="Baixa">Baixa</option>
+          <option value="Média">Média</option>
+          <option value="Alta">Alta</option>
+        </select>
+
+        <label for="categoria">Categoria</label>
+        <select id="categoria">
+          <option value="Hardware">Hardware</option>
+          <option value="Software">Software</option>
+          <option value="Rede">Rede</option>
+          <option value="Outros">Outros</option>
+        </select>
+
+        <label for="solicitante">Nome do solicitante</label>
+        <input type="text" id="solicitante" required>
+
+        <button type="submit">Abrir chamado</button>
+      </form>
+    </section>
+
+    <!-- PESQUISA E FILTROS -->
+    <section id="filtros">
+      <h2>Chamados</h2>
+      <input type="text" id="pesquisa" placeholder="Pesquisar por título ou número...">
+
+      <select id="filtro-status">
+        <option value="">Todos os status</option>
+        <option value="Aberto">Aberto</option>
+        <option value="Em andamento">Em andamento</option>
+        <option value="Resolvido">Resolvido</option>
+      </select>
+
+      <select id="filtro-prioridade">
+        <option value="">Todas as prioridades</option>
+        <option value="Baixa">Baixa</option>
+        <option value="Média">Média</option>
+        <option value="Alta">Alta</option>
+      </select>
+    </section>
+
+    <!-- LISTA DE CHAMADOS -->
+    <section id="lista">
+      <table>
+        <thead>
+          <tr>
+            <th>Nº</th>
+            <th>Título</th>
+            <th>Solicitante</th>
+            <th>Categoria</th>
+            <th>Prioridade</th>
+            <th>Status</th>
+            <th>Responsável</th>
+            <th>Data</th>
+          </tr>
+        </thead>
+        <tbody id="tabela-chamados">
+          <!-- o JavaScript preenche aqui -->
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

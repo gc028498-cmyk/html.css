@@ -1,0 +1,162 @@
+/* ===== 1. RESET E BASE ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --cor-principal: blue;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f6f8;
+  color: #333;
+}
+
+/* ===== 2. CABEÇALHO ===== */
+header {
+  background-color: var(--cor-principal);
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+/* ===== 3. LAYOUT PRINCIPAL ===== */
+main {
+  max-width: 1000px;
+  margin: 20px auto;
+  padding: 0 15px;
+}
+
+section {
+  background-color: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+  margin-bottom: 15px;
+  color: var(--cor-principal);
+}
+
+/* ===== 4. DASHBOARD (cards) ===== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.card {
+  background-color: #eef2ff;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-numero {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: var(--cor-principal);
+}
+
+.card-titulo {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* ===== 5. FORMULÁRIO ===== */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+label {
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+input,
+select,
+textarea {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 1rem;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--cor-principal);
+}
+
+button {
+  margin-top: 15px;
+  padding: 12px;
+  background-color: var(--cor-principal);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: var(--cor-principal);
+}
+
+/* ===== 6. FILTROS ===== */
+#filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+#filtros h2 {
+  width: 100%;
+  margin-bottom: 0;
+}
+
+#pesquisa {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* ===== 7. TABELA ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  background-color: var(--cor-principal);
+  color: white;
+}
+
+tr:hover {
+  background-color: #f1f5f9;
+}
+
+/* ===== 8. RESPONSIVO (celular) ===== */
+@media (max-width: 700px) {
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+

@@ -1,49 +1,77 @@
+<!-- Declaração do tipo de documento HTML5 para garantir renderização padrão em navegadores modernos -->
 <!DOCTYPE html>
+<!-- Elemento raiz HTML com o idioma configurado para português do Brasil -->
 <html lang="pt-BR">
+<!-- Cabeçalho contendo metadados, links de fontes, folha de estilos e biblioteca de ícones -->
 <head>
+  <!-- Codificação de caracteres UTF-8 para suporte universal a acentos e emojis -->
   <meta charset="UTF-8">
+  <!-- Configuração de viewport responsiva com suporte a viewport-fit=cover para notch de celulares modernos -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Livro de Tarefas</title>
+  <!-- Título principal exibido na aba do navegador -->
+  <title>Livro de Tarefas - Planner Avançado com IA</title>
+
+  <!-- Otimização de pré-conexão com o servidor de tipografia do Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <!-- Importação das fontes Fraunces (serifada elegante), JetBrains Mono (código/números) e Inter (corpo de texto) -->
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Importação da folha de estilos principal da aplicação com suporte a temas e layout responsivo -->
   <link rel="stylesheet" href="style.css">
-  <!-- Lucide Icons -->
+  <!-- Biblioteca de ícones vetoriais modernos Lucide Icons via CDN oficial -->
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
+<!-- Corpo do documento com o layout do planner e assistente IA -->
 <body>
 
+  <!-- ==========================================================================
+       Cabeçalho Superior da Aplicação (App Header)
+       ========================================================================== -->
   <header class="app-header">
+    <!-- Bloco de títulos e identificação do diário -->
     <div class="app-header__title">
+      <!-- Rótulo superior suave / eyebrow informando a categoria -->
       <span class="app-header__eyebrow">registro diário</span>
+      <!-- Título principal da aplicação -->
       <h1>Livro de Tarefas</h1>
     </div>
 
+    <!-- Controles do cabeçalho: botão de tema e data atual -->
     <div class="app-header__controls">
+      <!-- Botão para alternar entre tema claro e escuro (Dark/Light mode) -->
       <button id="theme-toggle-btn" class="btn-action btn-theme" aria-label="Alternar tema claro/escuro" title="Alternar tema">
+        <!-- Ícone renderizado pela biblioteca Lucide -->
         <i data-lucide="moon" id="theme-icon"></i>
+        <!-- Texto oculto acessível para leitores de tela -->
         <span id="theme-label" class="sr-only">Tema</span>
       </button>
 
+      <!-- Rótulo dinâmico exibindo a data de hoje formatada (preenchido via JavaScript) -->
       <div class="app-header__today" id="today-label">
-        <!-- preenchido via JS: ex. "Sáb, 29 Ago" -->
+        <!-- Preenchido via JS: ex. "Sáb, 29 Ago" -->
       </div>
     </div>
   </header>
 
-  <!-- Dashboard Interativo de Tarefas -->
+  <!-- ==========================================================================
+       Dashboard Interativo de Tarefas e Métricas de Produtividade
+       ========================================================================== -->
   <section class="dashboard-section" aria-label="Dashboard de Tarefas">
+    <!-- Grade com os 4 cartões de estatísticas e progresso -->
     <div class="dashboard-grid">
       
+      <!-- Cartão: Total de Tarefas cadastradas -->
       <div class="stat-card" data-filter="all" title="Clique para ver todas as tarefas">
         <div class="stat-card__icon stat-card__icon--total">
           <i data-lucide="layers"></i>
         </div>
         <div class="stat-card__content">
           <span class="stat-card__label">Total de Tarefas</span>
+          <!-- Contador numérico atualizado dinamicamente -->
           <span class="stat-card__value" id="stat-total">0</span>
         </div>
       </div>
 
+      <!-- Cartão Interativo: Tarefas Pendentes (funciona também como filtro rápido ao clicar) -->
       <div class="stat-card stat-card--interactive" data-filter="pendentes" title="Clique para filtrar tarefas pendentes">
         <div class="stat-card__icon stat-card__icon--pending">
           <i data-lucide="clock"></i>
@@ -54,6 +82,7 @@
         </div>
       </div>
 
+      <!-- Cartão Interativo: Tarefas Concluídas -->
       <div class="stat-card stat-card--interactive" data-filter="concluidas" title="Clique para filtrar tarefas concluídas">
         <div class="stat-card__icon stat-card__icon--completed">
           <i data-lucide="check-circle-2"></i>
@@ -64,6 +93,7 @@
         </div>
       </div>
 
+      <!-- Cartão de Taxa de Conclusão com barra de progresso visual em porcentagem -->
       <div class="stat-card">
         <div class="stat-card__icon stat-card__icon--rate">
           <i data-lucide="activity"></i>
@@ -71,9 +101,12 @@
         <div class="stat-card__content stat-card__content--progress">
           <div class="stat-card__progress-header">
             <span class="stat-card__label">Conclusão</span>
+            <!-- Porcentagem calculada -->
             <span class="stat-card__percent" id="stat-rate">0%</span>
           </div>
+          <!-- Trilha da barra de progresso -->
           <div class="progress-bar-track">
+            <!-- Preenchimento animado da barra conforme a porcentagem -->
             <div class="progress-bar-fill" id="stat-progress-bar" style="width: 0%;"></div>
           </div>
         </div>
@@ -81,42 +114,56 @@
 
     </div>
 
-    <!-- Barra de Filtros Rápidos -->
+    <!-- Barra de Filtros Rápidos com contadores em pílulas (Status e Prioridade) -->
     <div class="filter-bar">
       <span class="filter-bar__label">Filtrar:</span>
+      <!-- Filtro: Todas as tarefas -->
       <button class="filter-pill active" data-filter="all">Todas (<span id="filter-count-all">0</span>)</button>
+      <!-- Filtro: Pendentes -->
       <button class="filter-pill" data-filter="pendentes">Pendentes (<span id="filter-count-pending">0</span>)</button>
+      <!-- Filtro: Concluídas -->
       <button class="filter-pill" data-filter="concluidas">Concluídas (<span id="filter-count-completed">0</span>)</button>
+      <!-- Divisor vertical entre status e prioridade -->
       <span class="filter-bar__divider">|</span>
+      <!-- Filtro: Alta Prioridade -->
       <button class="filter-pill filter-pill--alta" data-filter="alta">Alta (<span id="filter-count-alta">0</span>)</button>
+      <!-- Filtro: Média Prioridade -->
       <button class="filter-pill filter-pill--media" data-filter="media">Média (<span id="filter-count-media">0</span>)</button>
+      <!-- Filtro: Baixa Prioridade -->
       <button class="filter-pill filter-pill--baixa" data-filter="baixa">Baixa (<span id="filter-count-baixa">0</span>)</button>
     </div>
   </section>
 
+  <!-- ==========================================================================
+       Layout Principal em Duas Colunas (Tarefas à esquerda e Calendário à direita)
+       ========================================================================== -->
   <main class="layout">
 
-    <!-- Coluna esquerda: painel de tarefas -->
+    <!-- Coluna Esquerda: Painel de Tarefas (Formulário, Barra de Busca e Lista) -->
     <section class="panel tasks-panel" aria-labelledby="tasks-heading">
       <div class="panel__header">
         <i data-lucide="check-square" class="panel__header-icon"></i>
         <h2 id="tasks-heading" class="panel__heading">Tarefas</h2>
+        <!-- Badge indicando quando há um filtro ativo -->
         <span id="active-filter-badge" class="filter-badge" style="display: none;"></span>
       </div>
 
-      <!-- Barra de Ferramentas: Busca em Tempo Real e Ordenação -->
+      <!-- Barra de Ferramentas de Tarefas: Busca em Tempo Real e Ordenação -->
       <div class="tasks-toolbar">
         <div class="tasks-search">
           <i data-lucide="search" class="tasks-search__icon"></i>
+          <!-- Input de pesquisa com evento de filtro instantâneo -->
           <input type="search" id="task-search-input" placeholder="Buscar por título ou descrição..." autocomplete="off">
         </div>
         <div class="tasks-controls">
+          <!-- Seletor de ordenação das tarefas -->
           <select id="task-sort-select" title="Ordenar tarefas">
             <option value="date-asc">Data (mais próxima)</option>
             <option value="date-desc">Data (mais distante)</option>
             <option value="priority">Prioridade (Alta -> Baixa)</option>
             <option value="alpha">Alfabética (A-Z)</option>
           </select>
+          <!-- Botão para exportar o backup de todas as tarefas em JSON -->
           <button type="button" id="export-tasks-btn" class="btn-action btn-sm" title="Baixar backup em JSON" aria-label="Exportar tarefas">
             <i data-lucide="download" class="btn-icon-inside"></i>
             <span>Exportar</span>
@@ -124,12 +171,15 @@
         </div>
       </div>
 
+      <!-- Formulário de Criação de Nova Tarefa -->
       <form id="task-form" class="task-form">
+        <!-- Campo: Título da tarefa -->
         <div class="task-form__row">
           <label for="task-title">Título</label>
           <input type="text" id="task-title" name="title" placeholder="Ex: Revisar relatório" required>
         </div>
 
+        <!-- Linha dividida: Data e Prioridade lado a lado -->
         <div class="task-form__row task-form__row--split">
           <div>
             <label for="task-date">Data</label>
@@ -145,32 +195,38 @@
           </div>
         </div>
 
+        <!-- Campo: Descrição opcional da tarefa -->
         <div class="task-form__row">
           <label for="task-desc">Descrição</label>
           <textarea id="task-desc" name="description" rows="2" placeholder="Detalhes (opcional)"></textarea>
         </div>
 
+        <!-- Botão de adição de tarefa -->
         <button type="submit" class="btn-primary">
           <i data-lucide="plus-circle" class="btn-icon-inside"></i>
           <span>Adicionar tarefa</span>
         </button>
       </form>
 
+      <!-- Lista ordenada onde as tarefas são injetadas dinamicamente pelo JavaScript -->
       <ul id="task-list" class="task-list">
-        <!-- itens de tarefa injetados via JS -->
+        <!-- Mensagem de lista vazia exibida quando não há tarefas cadastradas -->
         <li class="task-list__empty">Nenhuma tarefa registrada ainda.</li>
       </ul>
     </section>
 
-    <!-- Coluna direita: calendário -->
+    <!-- Coluna Direita: Painel do Calendário Mensal -->
     <section class="panel calendar-panel" aria-labelledby="calendar-label">
+      <!-- Navegação do calendário com botões de mês anterior, próximo e botão 'Hoje' -->
       <div class="calendar-panel__nav">
         <button id="prev-month" class="btn-icon" aria-label="Mês anterior">
           <i data-lucide="chevron-left"></i>
         </button>
         <div class="calendar-panel__title-wrap">
           <i data-lucide="calendar" class="panel__header-icon"></i>
+          <!-- Nome do mês e ano renderizados dinamicamente -->
           <h2 id="calendar-label" class="panel__heading">Mês / Ano</h2>
+          <!-- Botão rápido para retornar ao mês atual -->
           <button id="calendar-today-btn" class="btn-action btn-sm" title="Ir para a data de hoje" aria-label="Ir para o mês atual">Hoje</button>
         </div>
         <button id="next-month" class="btn-icon" aria-label="Próximo mês">
@@ -178,14 +234,17 @@
         </button>
       </div>
 
+      <!-- Cabeçalho com os dias da semana -->
       <div class="calendar-grid__weekdays">
         <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
       </div>
 
+      <!-- Grade dos dias do mês gerada dinamicamente via JS com badges de tarefas -->
       <div id="calendar-grid" class="calendar-grid">
         <!-- células do calendário injetadas via JS -->
       </div>
 
+      <!-- Caixa inferior com o detalhamento das tarefas do dia selecionado no calendário -->
       <div class="calendar-panel__day-detail" id="day-detail">
         <p class="calendar-panel__hint">Selecione um dia para ver as tarefas.</p>
       </div>
@@ -193,14 +252,19 @@
 
   </main>
 
-  <!-- Chatbot Flutuante Ollama -->
+  <!-- ==========================================================================
+       Widget do Chatbot com Inteligência Artificial (Ollama Gemma4)
+       ========================================================================== -->
   <div class="chatbot-widget" id="chatbot-widget">
+    <!-- Botão flutuante de abertura do chatbot com animação de pulso -->
     <button id="chatbot-toggle-btn" class="chatbot-toggle-btn" aria-label="Abrir assistente com IA" title="Assistente IA (Ollama Gemma4)">
       <i data-lucide="bot" class="chatbot-toggle-icon"></i>
       <span class="chatbot-pulse-ring"></span>
     </button>
 
+    <!-- Janela de conversa do assistente IA -->
     <div class="chatbot-window" id="chatbot-window" aria-hidden="true">
+      <!-- Cabeçalho da janela do chat -->
       <header class="chatbot-header">
         <div class="chatbot-header__info">
           <div class="chatbot-avatar">
@@ -208,9 +272,11 @@
           </div>
           <div>
             <h3 class="chatbot-title">Assistente Gemma</h3>
+            <!-- Status e identificador do modelo de linguagem em uso -->
             <span class="chatbot-status"><span class="status-dot"></span> Ollama (<span id="chatbot-model-badge">gemma4</span>)</span>
           </div>
         </div>
+        <!-- Botões de ação do chat: configurações, limpar histórico e fechar -->
         <div class="chatbot-header__actions">
           <button id="chatbot-settings-btn" class="btn-icon-subtle" title="Configurações do Ollama" aria-label="Configurações">
             <i data-lucide="settings"></i>
@@ -224,7 +290,7 @@
         </div>
       </header>
 
-      <!-- Painel retrátil de configurações do Ollama -->
+      <!-- Painel retrátil de configurações do endpoint do Ollama -->
       <div class="chatbot-settings" id="chatbot-settings" style="display: none;">
         <div class="chatbot-settings__header">
           <span class="chatbot-settings__title">Configurações do Ollama</span>
@@ -242,15 +308,19 @@
         </div>
         <div class="chatbot-settings__actions">
           <button type="button" id="ollama-settings-save" class="btn-primary btn-sm">Salvar</button>
+          <button type="button" id="ollama-settings-test" class="btn-action btn-sm" title="Testar conexão com o servidor">Testar Conexão</button>
           <button type="button" id="ollama-settings-reset" class="btn-action btn-sm" title="Restaurar padrão">Padrão</button>
         </div>
+        <!-- Feedback do teste de conexão com o servidor Ollama -->
+        <div id="ollama-test-result" class="chatbot-settings__test-result" style="display: none;"></div>
       </div>
 
+      <!-- Área de histórico de mensagens trocadas com o assistente -->
       <div class="chatbot-messages" id="chatbot-messages">
-        <!-- Mensagens inseridas via JS -->
+        <!-- Mensagens inseridas dinamicamente via JS -->
       </div>
 
-      <!-- Chips de Ações Rápidas -->
+      <!-- Chips de Ações Rápidas (prompts pré-configurados com 1 clique) -->
       <div class="chatbot-quick-chips" id="chatbot-quick-chips">
         <button type="button" class="quick-chip" data-prompt="Quais tarefas eu tenho para hoje? Resuma meu dia.">📅 Hoje</button>
         <button type="button" class="quick-chip" data-prompt="Quais são as tarefas pendentes mais urgentes ou de alta prioridade?">⚡ Urgentes</button>
@@ -258,6 +328,7 @@
         <button type="button" class="quick-chip" data-prompt="Crie uma tarefa para ">➕ Nova Tarefa</button>
       </div>
 
+      <!-- Formulário de envio de mensagem para a IA -->
       <form class="chatbot-form" id="chatbot-form">
         <input type="text" id="chatbot-input" placeholder="Pergunte sobre suas tarefas ou peça para criar uma..." autocomplete="off" required>
         <button type="submit" class="btn-primary chatbot-send-btn" id="chatbot-send-btn" aria-label="Enviar mensagem" title="Enviar">
@@ -267,7 +338,9 @@
     </div>
   </div>
 
-  <!-- Modal de Edição de Tarefa -->
+  <!-- ==========================================================================
+       Modal de Edição de Tarefas (Custom Dialog)
+       ========================================================================== -->
   <div class="modal-backdrop" id="edit-task-modal" style="display: none;" aria-hidden="true" role="dialog" aria-labelledby="edit-modal-title">
     <div class="modal-window">
       <div class="modal-header">
@@ -276,6 +349,7 @@
           <i data-lucide="x"></i>
         </button>
       </div>
+      <!-- Formulário de edição dos dados da tarefa existente -->
       <form id="edit-task-form" class="task-form">
         <input type="hidden" id="edit-task-id">
         <div class="task-form__row">
@@ -308,7 +382,9 @@
     </div>
   </div>
 
-  <!-- Modal de Confirmação Customizado -->
+  <!-- ==========================================================================
+       Modal de Confirmação de Ações Críticas (Exclusão)
+       ========================================================================== -->
   <div class="modal-backdrop" id="confirm-modal" style="display: none;" aria-hidden="true" role="dialog" aria-labelledby="confirm-modal-title">
     <div class="modal-window modal-window--sm">
       <div class="modal-header">
@@ -325,9 +401,10 @@
     </div>
   </div>
 
-  <!-- Container de Toasts / Notificações -->
+  <!-- Contêiner de Notificações Toast Flutuantes -->
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
+  <!-- Inclusão do script JavaScript Vanilla com toda a lógica da aplicação -->
   <script src="script.js"></script>
 </body>
 </html>

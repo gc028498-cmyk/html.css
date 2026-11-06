@@ -1,39 +1,64 @@
+<!-- Declaração do padrão HTML5 para o navegador -->
 <!DOCTYPE html>
-<html lang="en">
+<!-- Elemento raiz definindo o idioma como português do Brasil -->
+<html lang="pt-BR">
+<!-- Cabeçalho com configurações de codificação, viewport e importações -->
 <head>
+    <!-- Codificação universal UTF-8 para suporte a caracteres e acentuação -->
     <meta charset="UTF-8">
+    <!-- Configuração de escala da viewport para renderização fluida em dispositivos móveis -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Newsletter</title>
+    <!-- Título exibido na aba do navegador -->
+    <title>Newsletter - Inscrição com Tema Dinâmico</title>
+    <!-- Importação da folha de estilos com suporte a temas variáveis (CSS Custom Properties) -->
     <link rel="stylesheet" href="css/styles.css">
+    <!-- Script JavaScript com defer para execução após o carregamento completo do DOM -->
     <script src="js/app.js" defer></script>
 </head>
+<!-- Corpo do documento que receberá o atributo [data-tema="escuro"] dinamicamente -->
 <body>
+    <!-- Topo da página com logotipo e botão de alternância de tema claro/escuro -->
     <header class="topo">
         <div class="container">
+            <!-- Título em negrito do logotipo da newsletter -->
             <strong>Newsletter</strong>
-            <button id="btnTema" class="btn">Alternar Tema 🌓</button>
+            <!-- Botão de clique para alternar entre tema claro e escuro -->
+            <button id="btnTema" class="btn" title="Alternar tema">Alternar Tema 🌓</button>
         </div>
     </header>
+
+    <!-- Conteúdo principal centralizado da página -->
     <main class="container">
+        <!-- Caixa do cartão de inscrição (Box) -->
         <section class="caixa"> 
-        <h1>Inscreva-se</h1>
-        <p>Receba nossas novidades no seu email. Sem Spam.</p>
+            <!-- Título de chamada principal -->
+            <h1>Inscreva-se</h1>
+            <!-- Mensagem tranquilizadora garantindo ausência de spam -->
+            <p>Receba nossas novidades no seu e-mail. Sem Spam.</p>
 
-        <form>
-            <label for="Nome">Nome</label>
-            <input type="text" name="nome" id="nome" placeholder="Seu nome">
+            <!-- Formulário de captura de lead -->
+            <form>
+                <!-- Rótulo do campo Nome -->
+                <label for="nome">Nome</label>
+                <!-- Campo de digitação de texto para o nome do assinante -->
+                <input type="text" name="nome" id="nome" placeholder="Seu nome" required>
 
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="nome@email.com">
+                <!-- Rótulo do campo E-mail -->
+                <label for="email">E-mail</label>
+                <!-- Campo de digitação com validação nativa de formato de e-mail -->
+                <input type="email" id="email" name="email" placeholder="nome@email.com" required>
 
-            <button type="submit" class="btn primario">Quero receber</button>
-        </form>
-    </section>
+                <!-- Botão de envio primário da inscrição -->
+                <button type="submit" class="btn primario">Quero receber</button>
+            </form>
+        </section>
     </main>
 
+    <!-- Rodapé semântico posicionado na base da tela -->
     <footer class="rodape">
         <div class="container">
-            <small>Newsletter <span id="ano"></span></small>
+            <!-- Texto de direitos autorais com ano atualizado dinamicamente pelo JavaScript -->
+            <small>&copy; Newsletter <span id="ano"></span> - Todos os direitos reservados</small>
         </div>
     </footer>
 </body>

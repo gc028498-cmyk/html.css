@@ -1,76 +1,135 @@
+<!-- Define que este documento utiliza os padrões e sintaxe modernos do HTML5 -->
 <!DOCTYPE html>
-<html lang="en">
+<!-- Elemento raiz da página web, definindo o idioma como português do Brasil -->
+<html lang="pt-BR">
+<!-- Cabeçalho com configurações de codificação, viewport e inclusão de folha de estilos -->
 <head>
+    <!-- Configura a codificação universal de caracteres para UTF-8 -->
     <meta charset="UTF-8">
+    <!-- Configura a escala e largura inicial para renderização responsiva em smartphones e tablets -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog semantico</title>
+    <!-- Título exibido na aba do navegador -->
+    <title>Blog semântico</title>
+    <!-- Importação do arquivo de folha de estilos externa para diagramação do blog -->
     <link rel="stylesheet" href="css/styles.css">
 </head>
+<!-- Corpo do documento que estrutura o layout semântico do blog -->
 <body>
+    <!-- Tag semântica <header> representando o cabeçalho superior do site -->
     <header>
+        <!-- Tag semântica <nav> que delimita a barra de navegação principal da página -->
         <nav id="navbar">
+            <!-- Contêiner interno para centralizar e alinhar o conteúdo da barra de navegação -->
             <div id="navbar-inner">
+                <!-- Logotipo ou título do blog no cabeçalho -->
                 <h2>Blog</h2>
+                <!-- Lista não ordenada contendo os links do menu principal -->
                 <ul id="nav-links">
+                    <!-- Item de menu: link para a página inicial (Home) -->
                     <li><a href="#">Home</a></li>
+                    <!-- Item de menu: link para a listagem de categorias -->
                     <li><a href="#">Categorias</a></li>
+                    <!-- Item de menu: link para a página de contato -->
                     <li><a href="#">Contato</a></li>
                 </ul>
             </div>
         </nav>
     </header>
+
+    <!-- Contêiner principal com largura máxima controlada e layout em duas colunas -->
     <div class="container">
+        <!-- Tag semântica <main> que envolve o conteúdo principal único e central da página (artigos) -->
         <main id="posts-container">
+
+            <!-- Primeiro artigo do blog utilizando a tag semântica <article> para conteúdo autônomo -->
             <article class="post">
+                <!-- Imagem ilustrativa de destaque do primeiro artigo -->
                 <img src="img/f1.jpg" alt="Passeio de barco">
-                <h3 class="title"><a href="#">Algum título</a></h3>
-                <p class="description">Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorem dicta veritatis distinctio explicabo sit minus reiciendis iure provident. Unde quam facilis fugit officiis nemo quo id totam provident velit sit?
-                </p>
+                <!-- Título do artigo com link clicável -->
+                <h3 class="title"><a href="#">Passeio inesquecível de barco pelas ilhas</a></h3>
+                <!-- Descrição / resumo introdutório do artigo -->
+                <p class="description">Descubra como planejar um roteiro perfeito navegando por águas cristalinas, conhecendo enseadas secretas e aproveitando o melhor da culinária litorânea com conforto e segurança.</p>
+                <!-- Indicação do autor do artigo -->
                 <p class="author">Por: Matheus Battisti</p>
+                <!-- Botão / link para leitura completa do artigo -->
                 <a href="#">Ler mais</a>
             </article>
+
+            <!-- Segundo artigo independente do blog -->
             <article class="post">
+                <!-- Imagem ilustrativa de destaque do segundo artigo -->
                 <img src="img/f2.jpg" alt="Cachoeira">
-                <h3 class="title"><a href="#">Outro título</a></h3>
-                <p class="description">Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorem dicta veritatis distinctio explicabo sit minus reiciendis iure provident. Unde quam facilis fugit officiis nemo quo id totam provident velit sit?
-
-                </p>
+                <!-- Título do segundo artigo -->
+                <h3 class="title"><a href="#">Explorando as cachoeiras mais altas da serra</a></h3>
+                <!-- Resumo explicativo do artigo -->
+                <p class="description">Um guia prático para trilheiros iniciantes e experientes que desejam desbravar quedas d'água impressionantes, com dicas de equipamentos, preservação ambiental e pontos de acampamento.</p>
+                <!-- Indicação do autor da publicação -->
                 <p class="author">Por: Matheus Battisti</p>
+                <!-- Link de chamada para ação para ler o artigo -->
                 <a href="#">Ler mais</a>
             </article>
+
+            <!-- Terceiro artigo independente do blog -->
             <article class="post">
-                <img src="img/f3.jpg" alt="Baloes">
-                <h3 class="title"><a href="#">Mais um blog post</a></h3>
-                <p class="description">Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorem dicta veritatis distinctio explicabo sit minus reiciendis iure provident. Unde quam facilis fugit officiis nemo quo id totam provident velit sit?
-
-                </p>
+                <!-- Imagem ilustrativa de destaque do terceiro artigo -->
+                <img src="img/f3.jpg" alt="Balões">
+                <!-- Título do terceiro artigo -->
+                <h3 class="title"><a href="#">A emoção de um voo de balão ao amanhecer</a></h3>
+                <!-- Descrição do conteúdo da publicação -->
+                <p class="description">Veja o mundo por uma perspectiva totalmente nova, flutuando sobre montanhas e vales iluminados pelos primeiros raios de sol em uma experiência de viagem memorável.</p>
+                <!-- Indicação do autor da matéria -->
                 <p class="author">Por: Matheus Battisti</p>
+                <!-- Link para continuar a leitura -->
                 <a href="#">Ler mais</a>
             </article>
+
         </main>
+
+        <!-- Tag semântica <aside> representando a barra lateral (conteúdo tangencial/complementar) -->
         <aside id="sidebar">
+
+            <!-- Seção da barra de busca de artigos -->
             <section id="search-bar">
+                <!-- Título da seção de busca -->
                 <h4>Busca</h4>
+                <!-- Formulário com campo de pesquisa e botão de envio -->
                 <form>
+                    <!-- Campo de texto para digitar os termos da pesquisa -->
                     <input type="text" placeholder="Pesquise no blog">
+                    <!-- Botão de submissão do formulário de busca -->
                     <input type="submit" value="Buscar">
                 </form>
             </section>
+
+            <!-- Seção com listagem de categorias do blog -->
             <section id="categories">
+                <!-- Título da seção de categorias -->
                 <h4>Categorias</h4>
+                <!-- Navegação secundária para as categorias -->
                 <nav>
+                    <!-- Lista com as categorias temáticas -->
                     <ul>
+                        <!-- Link de categoria para paisagens -->
                         <li><a href="#">Paisagens</a></li>
+                        <!-- Link de categoria para aventuras -->
                         <li><a href="#">Aventura</a></li>
+                        <!-- Link de categoria para viagens de longa distância -->
                         <li><a href="#">Viagens longas</a></li>
+                        <!-- Link de categoria para florestas e ecoturismo -->
                         <li><a href="#">Florestas</a></li>
+                        <!-- Link de categoria para cachoeiras -->
                         <li><a href="#">Cachoeiras</a></li>
                     </ul>
                 </nav>
             </section>
-            <section class="tags">
+
+            <!-- Seção de nuvem de tags / palavras-chave populares -->
+            <section class="tags" id="tags">
+                <!-- Título da seção de tags -->
                 <h4>Tags</h4>
+                <!-- Contêiner flexível exibindo tags em formato de pílulas -->
                 <div id="tags-container">
+                    <!-- Link de tag individual -->
                     <a href="#">Lifestyle</a>
                     <a href="#">Viagem</a>
                     <a href="#">Barco</a>
@@ -80,12 +139,18 @@
                     <a href="#">Parapente</a>
                 </div>
             </section>
+
         </aside>
     </div>
+
+    <!-- Tag semântica <footer> representando o rodapé institucional do blog -->
     <footer id="footer">
+        <!-- Logotipo textual no rodapé -->
         <h2>Blog</h2>
+        <!-- Slogan ou mensagem de valor do rodapé -->
         <p>Os melhores registros de aventuras</p>
-        <p> Ano &copy; Hora de Codar</p>
+        <!-- Menção de direitos autorais e copyright -->
+        <p>&copy; Hora de Codar - Todos os direitos reservados</p>
     </footer>
-    </body>
+</body>
 </html>
